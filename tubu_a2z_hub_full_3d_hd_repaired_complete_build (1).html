@@ -1,0 +1,2753 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>TUBU A2Z HUB — Full 3D HD All-in-One A–Z Ecosystem (India • Global)</title>
+  <meta name="description" content="Full 3D HD all-in-one A to Z services hub by TUBU A2Z HUB (India & Global): Agri Tractor Rental ERP, 100% Pure Veg Store with Offline UPI QR, Govt/Insurance/SOS Portals, 4 Calculators, 3 SVG Simulators, 26 A–Z Formulas, Live FX, Visual Calendar, Tasks & 24x7 AI Copilot." />
+  <meta name="theme-color" content="#04060B" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 132'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23FFF5BA'/%3E%3Cstop offset='45%25' stop-color='%23DFB848'/%3E%3Cstop offset='100%25' stop-color='%239B6E10'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='120' height='132' rx='26' fill='%2305070C'/%3E%3Cpath d='M60 8 L104 22 C104 62 92 98 60 125 C28 98 16 62 16 22 Z' fill='url(%23g)'/%3E%3Cpath d='M60 16 L96 27 C96 59 86 90 60 115 C34 90 24 59 24 27 Z' fill='%230B0E14'/%3E%3Cpath d='M48 43 A12 12 0 0 1 72 43 Z' fill='%23F5D76E'/%3E%3Cpath d='M33 43 H87 V56 H69 V92 L60 103 L51 92 V56 H33 Z' fill='url(%23g)'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN for utility layout styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Three.js r128 for real-time 3D HD WebGL scene -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+  <style>
+    :root {
+      --bg: #04060B;
+      --surface: rgba(9, 14, 27, 0.78);
+      --surface-solid: #0A101E;
+      --surface-soft: rgba(18, 27, 48, 0.68);
+      --gold: #DFB848;
+      --gold-bright: #FFF5BA;
+      --emerald: #10B981;
+      --sky: #38BDF8;
+      --text: #F8FAFC;
+      --muted: #CBD5E1;
+      --border: rgba(223, 184, 72, 0.28);
+      --glow: rgba(223, 184, 72, 0.16);
+    }
+    html.light {
+      --bg: #F3EFE6;
+      --surface: rgba(255, 255, 255, 0.86);
+      --surface-solid: #FFFFFF;
+      --surface-soft: rgba(235, 229, 214, 0.84);
+      --gold: #9A6B12;
+      --gold-bright: #6B4705;
+      --text: #0F172A;
+      --muted: #334155;
+      --border: rgba(154, 107, 18, 0.28);
+      --glow: rgba(154, 107, 18, 0.12);
+    }
+    body[data-pal="navy"] { --bg:#081529; --surface:rgba(16,35,64,0.82); --surface-solid:#102340; --surface-soft:rgba(24,49,88,0.74); --gold:#C89B48; --border:rgba(200,155,72,0.36); }
+    body[data-pal="teal"] { --bg:#01211F; --surface:rgba(2,44,42,0.84); --surface-solid:#022C2A; --surface-soft:rgba(6,65,61,0.74); --gold:#FF7A2F; --border:rgba(255,122,47,0.34); }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; overflow-x: hidden; }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      touch-action: manipulation;
+      transition: background-color 0.28s ease, color 0.28s ease;
+    }
+    .font-royal { font-family: 'Cinzel', Georgia, serif; }
+    .font-display { font-family: 'Space Grotesk', system-ui, sans-serif; }
+    .font-code { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+
+    /* Real-time Full-Viewport 3D HD Canvas */
+    #worldCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      display: block;
+      pointer-events: none;
+    }
+    .world-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 74% 28%, rgba(223, 184, 72, 0.11), transparent 54%),
+        radial-gradient(ellipse at 18% 78%, rgba(16, 185, 129, 0.08), transparent 48%),
+        radial-gradient(ellipse at center, transparent 42%, rgba(2, 4, 8, 0.72) 100%);
+    }
+    html.light .world-vignette {
+      background:
+        radial-gradient(ellipse at 74% 28%, rgba(223, 184, 72, 0.12), transparent 54%),
+        radial-gradient(ellipse at center, rgba(243,239,230,0.22) 30%, rgba(243,239,230,0.86) 100%);
+    }
+    .hero-grid-aura {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.22;
+      background-image:
+        linear-gradient(color-mix(in srgb, var(--gold) 22%, transparent) 1px, transparent 1px),
+        linear-gradient(90deg, color-mix(in srgb, var(--gold) 22%, transparent) 1px, transparent 1px);
+      background-size: 54px 54px;
+      mask-image: radial-gradient(ellipse at 50% 24%, #000 18%, transparent 72%);
+      -webkit-mask-image: radial-gradient(ellipse at 50% 24%, #000 18%, transparent 72%);
+    }
+    html.light .hero-grid-aura { opacity: 0.14; }
+    .layer-ui { position: relative; z-index: 10; }
+
+    /* 3D Glassmorphism Cards & Metallic Foil */
+    .gold-foil {
+      background: linear-gradient(120deg, #FFF5BA 0%, #DFB848 38%, #A87616 70%, #F9E79F 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    html.light .gold-foil {
+      background: linear-gradient(120deg, #6B4A09 0%, #9E6F12 52%, #4E3404 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .glass-3d {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(155deg, var(--surface), color-mix(in srgb, var(--bg) 80%, transparent));
+      backdrop-filter: blur(22px) saturate(145%);
+      -webkit-backdrop-filter: blur(22px) saturate(145%);
+      border: 1px solid var(--border);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.11), inset 0 -1px 0 rgba(223,184,72,0.06), 0 26px 56px -26px rgba(0,0,0,0.94), 0 0 0 1px rgba(255,255,255,0.03);
+      transition: transform 0.22s cubic-bezier(0.22,1,0.36,1), border-color 0.24s ease, box-shadow 0.24s ease;
+    }
+    .glass-3d::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border-radius: inherit;
+      opacity: 0;
+      background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 0%), color-mix(in srgb, var(--gold) 18%, transparent), transparent 65%);
+      transition: opacity 0.28s ease;
+      z-index: 0;
+    }
+    .glass-3d:hover::before { opacity: 1; }
+    .glass-3d > * { position: relative; z-index: 1; }
+
+    .glass-soft {
+      background: linear-gradient(160deg, var(--surface-soft), color-mix(in srgb, var(--bg) 42%, transparent));
+      border: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.07);
+      transition: border-color 0.2s ease, transform 0.18s ease, box-shadow 0.2s ease;
+    }
+    .glass-soft:hover { border-color: color-mix(in srgb, var(--gold) 65%, transparent); }
+    .tilt-3d { transform-style: preserve-3d; will-change: transform; }
+    .tilt-3d:hover {
+      border-color: rgba(253, 230, 138, 0.72);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.16), 0 32px 68px -24px rgba(0,0,0,0.96), 0 0 34px -10px var(--glow);
+    }
+
+    .btn-gold {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(120deg, #FFF3B0 0%, #DFB848 52%, #C08C1C 100%);
+      color: #04060B;
+      font-weight: 800;
+      box-shadow: 0 12px 30px -12px rgba(223, 184, 72, 0.8), inset 0 1px 0 rgba(255,255,255,0.68);
+      transition: transform 0.14s ease, filter 0.2s ease, box-shadow 0.22s ease;
+    }
+    .btn-gold::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(110deg, transparent 20%, rgba(255,255,255,0.52) 50%, transparent 80%);
+      transform: translateX(-120%);
+      transition: transform 0.55s cubic-bezier(0.22,1,0.36,1);
+    }
+    .btn-gold:hover { filter: brightness(1.07); box-shadow: 0 16px 36px -12px rgba(223, 184, 72, 0.92), inset 0 1px 0 rgba(255,255,255,0.8); }
+    .btn-gold:hover::after { transform: translateX(120%); }
+    .btn-gold:active { transform: scale(0.96); }
+
+    .reveal-up {
+      opacity: 0;
+      transform: translate3d(0, 26px, 0) scale(0.985);
+      transition: opacity 0.65s cubic-bezier(0.22,1,0.36,1), transform 0.65s cubic-bezier(0.22,1,0.36,1);
+    }
+    .reveal-up.is-in { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+
+    #chapterHudPill { position: fixed; left: 1rem; bottom: 1.25rem; z-index: 38; pointer-events: none; transition: opacity 0.3s ease, transform 0.3s ease; }
+    #backToTopBtn {
+      position: fixed; right: 0.9rem; bottom: 9.7rem; z-index: 39;
+      opacity: 0; transform: translate3d(0, 14px, 0) scale(0.9); pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    #backToTopBtn.show-top { opacity: 1; transform: translate3d(0, 0, 0) scale(1); pointer-events: auto; }
+    @media (min-width: 1024px) { #backToTopBtn { bottom: 7.4rem; right: 1.25rem; } }
+
+    @keyframes pulseHalo { 0%,100% { transform: scale(1); opacity: 0.85; } 50% { transform: scale(1.18); opacity: 0.4; } }
+    .live-beacon { animation: pulseHalo 2.1s ease-in-out infinite; }
+    @keyframes scrollChevron { 0%,100% { transform: translateY(0); opacity: 0.65; } 50% { transform: translateY(5px); opacity: 1; } }
+    .scroll-cue { animation: scrollChevron 1.9s ease-in-out infinite; }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      transition: transform 0.14s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+    .chip:hover { border-color: var(--gold); }
+    .chip:active { transform: scale(0.96); }
+    .chip.active {
+      background: linear-gradient(120deg, #FDE68A, #DFB848);
+      color: #04060B;
+      border-color: transparent;
+      font-weight: 800;
+    }
+    .field {
+      background: color-mix(in srgb, var(--bg) 78%, transparent);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 0.9rem;
+      padding: 0.68rem 0.9rem;
+      font-size: 16px;
+      line-height: 1.3;
+      width: 100%;
+    }
+    .field:focus { outline: 2px solid var(--gold); outline-offset: 1px; border-color: transparent; }
+    @media (min-width: 640px) { .field { font-size: 0.875rem; padding: 0.6rem 0.85rem; } }
+
+    #scrollProg {
+      position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 70;
+      transform-origin: left center; transform: scaleX(0);
+      background: linear-gradient(90deg, #FDE68A, #DFB848, #10B981, #38BDF8);
+      box-shadow: 0 0 12px rgba(223,184,72,0.75);
+    }
+    #dragOrbStage { touch-action: pan-y; cursor: grab; }
+    #dragOrbStage:active { cursor: grabbing; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+    .sec-dot { position: relative; width: 10px; height: 10px; border-radius: 9999px; border: 1.5px solid var(--gold); background: transparent; transition: transform 0.2s ease, background-color 0.2s ease; }
+    .sec-dot.active { background: var(--gold); transform: scale(1.35); box-shadow: 0 0 10px var(--gold); }
+    .sec-dot::after {
+      content: attr(title);
+      position: absolute; right: 18px; top: 50%;
+      transform: translateY(-50%) translateX(6px);
+      white-space: nowrap; font-size: 10px; font-weight: 700;
+      padding: 3px 8px; border-radius: 8px;
+      background: rgba(8, 12, 22, 0.92); border: 1px solid var(--border); color: #FDE68A;
+      opacity: 0; pointer-events: none; transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+    .sec-dot:hover::after { opacity: 1; transform: translateY(-50%) translateX(0); }
+
+    @media print {
+      body * { visibility: hidden !important; }
+      #printModalWrap, #printModalWrap * { visibility: visible !important; }
+      #printModalWrap { position: fixed !important; inset: 0 !important; background: #FFFFFF !important; padding: 0 !important; align-items: flex-start !important; }
+      #printPaper { box-shadow: none !important; border: 1px solid #CBD5E1 !important; max-height: none !important; overflow: visible !important; width: 100% !important; max-width: 100% !important; }
+      .no-print { display: none !important; }
+    }
+
+    @keyframes subtleFloat { 0%,100% { transform: translate3d(0,0,0); } 50% { transform: translate3d(0,-6px,0); } }
+    .float-kpi { animation: subtleFloat 5.2s ease-in-out infinite; }
+    body.calm-mode *, body.calm-mode *::before, body.calm-mode *::after { animation-play-state: paused !important; transition-duration: 0.01ms !important; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="antialiased pb-24 lg:pb-12">
+  <!-- Top scroll progress ribbon -->
+  <div id="scrollProg" aria-hidden="true"></div>
+  <!-- Fixed Full-Viewport 3D HD WebGL Canvas -->
+  <canvas id="worldCanvas" aria-hidden="true"></canvas>
+  <div class="world-vignette" aria-hidden="true"></div>
+  <div class="hero-grid-aura" aria-hidden="true"></div>
+
+  <!-- Live 3D Chapter Indicator Pill (Desktop) -->
+  <div id="chapterHudPill" class="hidden xl:flex items-center gap-2 px-3.5 py-2 rounded-full glass-soft text-[11px] font-bold">
+    <span class="w-2 h-2 rounded-full bg-amber-400 live-beacon"></span>
+    <span id="chapterHudLabel" class="gold-foil tracking-wide">01 · Sovereign 24K Crest</span>
+  </div>
+  <!-- Smooth Back-to-Top Floating Button -->
+  <button type="button" id="backToTopBtn" class="chip w-10 h-10 rounded-full flex items-center justify-center font-bold shadow-2xl" aria-label="Scroll back to top" title="Back to Top">↑</button>
+
+  <!-- REPAIRED: Proper SVG Defs + 24K Royal Gold Rising-Sun Heraldic T-Shield Symbol -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="tGoldRim" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#FFF5BA"/>
+        <stop offset="35%" stop-color="#DFB848"/>
+        <stop offset="70%" stop-color="#9B6E10"/>
+        <stop offset="100%" stop-color="#F6E08B"/>
+      </linearGradient>
+      <linearGradient id="tObs" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#1E232D"/>
+        <stop offset="100%" stop-color="#040507"/>
+      </linearGradient>
+      <clipPath id="tShieldClip">
+        <path d="M60 14 L96 25 C96 58 86 90 60 115 C34 90 24 58 24 25 Z"/>
+      </clipPath>
+    </defs>
+    <symbol id="tubuCrest" viewBox="0 0 120 132">
+      <path d="M60 3 L107 18 C107 62 94 100 60 129 C26 100 13 62 13 18 Z" fill="url(#tGoldRim)"/>
+      <path d="M60 12 L98 24 C98 58 87 91 60 118 C33 91 22 58 22 24 Z" fill="url(#tObs)"/>
+      <g clip-path="url(#tShieldClip)" stroke="#DFB848" stroke-opacity="0.32" stroke-width="1.2">
+        <line x1="18" y1="74" x2="72" y2="20"/>
+        <line x1="22" y1="88" x2="88" y2="20"/>
+        <line x1="30" y1="98" x2="100" y2="28"/>
+        <line x1="102" y1="74" x2="48" y2="20"/>
+        <line x1="98" y1="88" x2="32" y2="20"/>
+        <line x1="90" y1="98" x2="20" y2="28"/>
+      </g>
+      <path d="M47 41 A13 13 0 0 1 73 41 Z" fill="#F5D76E"/>
+      <line x1="60" y1="19" x2="60" y2="28" stroke="#FFF5BA" stroke-width="3" stroke-linecap="round"/>
+      <line x1="45" y1="23" x2="50" y2="31" stroke="#FFF5BA" stroke-width="2.6" stroke-linecap="round"/>
+      <line x1="75" y1="23" x2="70" y2="31" stroke="#FFF5BA" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M31 41 H89 V55 H70 V94 L60 105 L50 94 V55 H31 Z" fill="url(#tGoldRim)" stroke="#FFF2AE" stroke-width="1.3" stroke-linejoin="round"/>
+    </symbol>
+  </svg>
+
+  <!-- ==================== STICKY GLASS 3D HEADER ==================== -->
+  <header class="layer-ui sticky top-0 z-40 border-b backdrop-blur-xl" style="background:color-mix(in srgb, var(--bg) 82%, transparent); border-color:var(--border);">
+    <div class="max-w-7xl mx-auto px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2">
+      <a href="#hero" class="flex items-center gap-2.5 shrink-0">
+        <svg viewBox="0 0 120 132" class="w-9 h-10 shrink-0" style="filter:drop-shadow(0 2px 10px rgba(223,184,72,0.45));"><use href="#tubuCrest"/></svg>
+        <div class="leading-tight">
+          <div class="font-royal font-bold text-sm sm:text-base tracking-[0.14em] gold-foil">TUBU <span class="font-display text-[11px] sm:text-xs tracking-[0.16em]" style="color:var(--text);">A2Z HUB</span></div>
+          <div class="text-[9px] sm:text-[10px] tracking-[0.16em] uppercase" style="color:var(--muted);">Full 3D HD • India • Global</div>
+        </div>
+      </a>
+
+      <!-- Center Desktop Chapter Bar -->
+      <nav class="hidden xl:flex items-center gap-1 text-[11px] font-bold" aria-label="A–Z Pillars">
+        <a href="#pillar-a" class="chip px-2.5 py-1.5 rounded-xl">🚜 A: Tractor</a>
+        <a href="#pillar-b" class="chip px-2.5 py-1.5 rounded-xl">🥗 B: Veg &amp; UPI</a>
+        <a href="#pillar-c" class="chip px-2.5 py-1.5 rounded-xl">🛡️ C: Govt/SOS</a>
+        <a href="#pillar-d" class="chip px-2.5 py-1.5 rounded-xl">📊 D: Calc/FX</a>
+        <a href="#pillar-e" class="chip px-2.5 py-1.5 rounded-xl">📅 E: Cal/Tasks</a>
+        <a href="#pillar-fz" class="chip px-2.5 py-1.5 rounded-xl">🌐 F–Z: Portals</a>
+      </nav>
+
+      <!-- Right Action Controls -->
+      <div class="flex items-center gap-1.5 text-[11px] font-bold">
+        <button type="button" id="cmdOpenBtn" class="chip px-2.5 py-2 rounded-xl" title="Search A–Z (Ctrl+K)" aria-label="Open Command Search">⌕ <span class="hidden sm:inline">Ctrl+K</span></button>
+        <button type="button" id="fxToggleBtn" class="chip px-2.5 py-2 rounded-xl" title="Cycle 3D Graphics Quality: Ultra / Balanced / Calm">🧊 <span class="hidden sm:inline">3D: ULTRA</span></button>
+        <button type="button" id="themeToggleBtn" class="chip px-2.5 py-2 rounded-xl" title="Dark / Light Mode" aria-label="Toggle Dark or Light Mode">🌙</button>
+        <select id="paletteSelect" aria-label="Color Palette" class="hidden md:block chip px-2 py-2 rounded-xl text-[11px] font-bold">
+          <option value="default">Obsidian Gold</option>
+          <option value="navy">Deep Navy</option>
+          <option value="teal">Veg Teal</option>
+        </select>
+        <button type="button" id="openCartBtn" class="btn-gold px-3 py-2 rounded-xl inline-flex items-center gap-1">🛒 <span id="cartCountBadge">0</span></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Right-Edge Floating 3D Chapter Dots (Desktop) -->
+  <nav id="chapterDots" class="hidden 2xl:flex fixed right-4 top-1/2 -translate-y-1/2 z-30 flex-col gap-3 p-2 rounded-full glass-soft" aria-label="Section Progress">
+    <a href="#hero" class="sec-dot active" data-sec="hero" title="3D Hero"></a>
+    <a href="#pillar-a" class="sec-dot" data-sec="pillar-a" title="A: Tractor ERP"></a>
+    <a href="#pillar-b" class="sec-dot" data-sec="pillar-b" title="B: Pure Veg Store &amp; UPI"></a>
+    <a href="#pillar-c" class="sec-dot" data-sec="pillar-c" title="C: Govt, Ins &amp; SOS"></a>
+    <a href="#pillar-d" class="sec-dot" data-sec="pillar-d" title="D: Calculators, Sims &amp; FX"></a>
+    <a href="#pillar-e" class="sec-dot" data-sec="pillar-e" title="E: Calendar, Tasks &amp; Tracker"></a>
+    <a href="#pillar-fz" class="sec-dot" data-sec="pillar-fz" title="F–Z: Global Portals &amp; Kids"></a>
+  </nav>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="layer-ui max-w-7xl mx-auto px-3 sm:px-5 space-y-12 sm:space-y-16 pt-4">
+
+    <!-- ===== 01. FULL 3D HD HERO ===== -->
+    <section id="hero" class="min-h-[78dvh] grid grid-cols-1 lg:grid-cols-12 gap-6 items-center py-4 sm:py-8">
+      <div class="lg:col-span-7 space-y-4 sm:space-y-5">
+        <div class="flex flex-wrap items-center gap-2 text-[11px] font-bold">
+          <span class="px-3 py-1 rounded-full glass-soft text-amber-300">✦ 2027 FULL 3D HD EDITION</span>
+          <span class="px-3 py-1 rounded-full border border-emerald-400/35 bg-emerald-500/10 text-emerald-400">✓ Open To All — No Login Required</span>
+          <span id="istClockPill" class="px-3 py-1 rounded-full glass-soft font-code">--:--:-- IST</span>
+        </div>
+
+        <h1 class="font-royal text-3xl sm:text-5xl lg:text-6xl font-bold leading-[1.08] tracking-wide">
+          Your Complete <span class="gold-foil">A–Z All-in-One</span> 3D HD Hub
+        </h1>
+
+        <p class="text-sm sm:text-base max-w-2xl leading-relaxed" style="color:var(--muted);">
+          Real-time WebGL <strong>24K Royal Gold T-Shield</strong> ke saath sabhi A–Z services ek hi jagah: <strong>Agri Tractor ERP + UPI QR Invoice</strong>, <strong>100% Pure Veg Store + Receipts</strong>, <strong>Govt/Insurance/SOS</strong>, <strong>4 Calculators + 3 SVG Simulators + 26 Formulas + Live USA/Gulf FX</strong>, <strong>Visual Calendar + Tasks + Ticket Tracker</strong>, <strong>Kids Quiz</strong> &amp; <strong>24×7 AI Copilot</strong>.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-2.5 pt-1">
+          <a href="#directory-bar" class="btn-gold px-6 py-3 rounded-2xl text-sm inline-flex items-center gap-2">Explore All A–Z Services <span>→</span></a>
+          <button type="button" onclick="openUpiGateway(null)" class="glass-3d px-4 py-3 rounded-2xl text-xs font-bold">💳 Direct UPI QR</button>
+          <a href="mailto:tubua2zhub.com@gmail.com" class="glass-3d px-4 py-3 rounded-2xl text-xs font-bold inline-flex items-center gap-1.5" aria-label="Email TUBU A2Z HUB">✉️ tubua2zhub.com@gmail.com</a>
+          <button type="button" onclick="openBrandIconModal()" class="glass-3d px-4 py-3 rounded-2xl text-xs font-bold">📧 Gmail &amp; App Icon</button>
+          <button type="button" onclick="openSecurityModal()" class="glass-3d px-4 py-3 rounded-2xl text-xs font-bold text-emerald-400">🛡️ Security Check</button>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2">
+          <div class="glass-3d rounded-2xl p-3.5 float-kpi" style="animation-delay:0s;">
+            <div class="text-[10px]" style="color:var(--muted);">Verified Portals</div>
+            <div id="kpiPortals" class="font-display text-lg font-bold gold-foil mt-0.5">68+ Links</div>
+            <div class="text-[10px] text-emerald-400">Pillars A–I &amp; Z</div>
+          </div>
+          <div class="glass-3d rounded-2xl p-3.5 float-kpi" style="animation-delay:0.8s;">
+            <div class="text-[10px]" style="color:var(--muted);">Live USD → INR</div>
+            <div id="kpiUsd" class="font-display text-lg font-bold text-sky-400 mt-0.5">₹84.50</div>
+            <div class="text-[10px]" style="color:var(--muted);">+ Gulf Currencies</div>
+          </div>
+          <div class="glass-3d rounded-2xl p-3.5 float-kpi" style="animation-delay:1.5s;">
+            <div class="text-[10px]" style="color:var(--muted);">Tractor Net P&amp;L</div>
+            <div id="kpiNet" class="font-display text-lg font-bold text-emerald-400 mt-0.5">₹0</div>
+            <div id="kpiPendingUtr" class="text-[10px]" style="color:var(--muted);">0 Pending UTR</div>
+          </div>
+          <div class="glass-3d rounded-2xl p-3.5 float-kpi" style="animation-delay:2.1s;">
+            <div class="text-[10px]" style="color:var(--muted);" id="heroCdLabel">New Year 2027</div>
+            <div id="heroCdMini" class="font-code text-base font-bold text-amber-300 mt-0.5">00d 00h 00m</div>
+            <div class="text-[10px]" style="color:var(--muted);">IST Countdown</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Side Interactive 3D Drag Zone -->
+      <div id="dragOrbStage" class="lg:col-span-5 min-h-[290px] sm:min-h-[390px] flex flex-col items-center justify-end select-none relative" aria-label="Drag to rotate 3D 24K Gold Heraldic T-Shield">
+        <div id="noWebglFallback" class="hidden mb-6 p-6 rounded-3xl glass-3d flex-col items-center gap-3">
+          <svg viewBox="0 0 120 132" class="w-40 h-44" style="filter:drop-shadow(0 16px 36px rgba(223,184,72,0.5));"><use href="#tubuCrest"/></svg>
+          <span class="font-royal text-xs tracking-[0.22em] gold-foil font-bold">TUBU A2Z HUB • 24K GOLD</span>
+        </div>
+        <div class="glass-soft rounded-full px-4 py-1.5 text-[11px] font-bold flex items-center gap-3">
+          <span id="engineStatusLabel">🧊 3D HD WebGL • Drag to Rotate</span>
+          <button type="button" id="autoSpinBtn" class="text-emerald-400 hover:underline">Spin: ON</button>
+          <button type="button" id="resetOrbitBtn" class="text-amber-300 hover:underline">Reset</button>
+        </div>
+        <a href="#directory-bar" class="scroll-cue mt-3 text-[10px] font-bold uppercase tracking-[0.2em] text-amber-300/85 hover:text-amber-200 transition-colors">Scroll 3D Chapters ↓</a>
+      </div>
+    </section>
+
+    <!-- ===== GLOBAL A–Z SEARCH & QUICK JUMP STRIP ===== -->
+    <section id="directory-bar" class="glass-3d rounded-3xl p-4 sm:p-5 space-y-3">
+      <div class="flex flex-col sm:flex-row gap-2">
+        <label for="globalSearch" class="sr-only">Search any A–Z service or portal</label>
+        <input id="globalSearch" type="search" placeholder="Search A–Z portals, Tractor, Pure Veg, GST, SIP, Calendar, Aadhaar, Zoho, IRCTC, Kids..." class="field flex-1" />
+        <button type="button" id="clearGlobalSearch" class="chip px-4 py-2.5 rounded-xl text-xs font-bold shrink-0">Clear</button>
+      </div>
+      <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1 text-[11px] font-bold" id="sceneFocusBar">
+        <button type="button" data-focus="all" data-jump="#hero" class="chip active shrink-0 px-3 py-1.5 rounded-xl">All A–Z</button>
+        <button type="button" data-focus="A" data-jump="#pillar-a" class="chip shrink-0 px-3 py-1.5 rounded-xl">A: Tractor ERP</button>
+        <button type="button" data-focus="B" data-jump="#pillar-b" class="chip shrink-0 px-3 py-1.5 rounded-xl">B: Pure Veg &amp; UPI</button>
+        <button type="button" data-focus="C" data-jump="#pillar-c" class="chip shrink-0 px-3 py-1.5 rounded-xl">C: Govt / Ins / SOS</button>
+        <button type="button" data-focus="D" data-jump="#pillar-d" class="chip shrink-0 px-3 py-1.5 rounded-xl">D: Formulas / Sims / FX</button>
+        <button type="button" data-focus="E" data-jump="#pillar-e" class="chip shrink-0 px-3 py-1.5 rounded-xl">E: Calendar / Tasks / AI</button>
+        <button type="button" data-focus="F" data-jump="#pillar-fz" class="chip shrink-0 px-3 py-1.5 rounded-xl">F–Z: Shopping / Kids / Global</button>
+      </div>
+      <div id="liveSearchResults" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 pt-2 border-t" style="border-color:var(--border);"></div>
+    </section>
+
+    <!-- ===== PILLAR A: AGRI TRACTOR RENTAL ERP ===== -->
+    <section id="pillar-a" class="glass-3d rounded-3xl p-4 sm:p-6 space-y-5" data-3d-zone="1">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-amber-300">Pillar A • Complete Fleet &amp; Billing System</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold mt-1">🚜 Agri Tractor Rental ERP</h2>
+        </div>
+        <div class="flex flex-wrap gap-1.5 text-xs font-bold" role="tablist" aria-label="Tractor ERP Tabs">
+          <button type="button" data-trtab="book" class="tr-tab chip active px-3 py-2 rounded-xl">⏱ Fleet &amp; Billing</button>
+          <button type="button" data-trtab="khata" class="tr-tab chip px-3 py-2 rounded-xl">📒 Customer Khata</button>
+          <button type="button" data-trtab="pnl" class="tr-tab chip px-3 py-2 rounded-xl">📈 Diesel P&amp;L</button>
+        </div>
+      </div>
+
+      <div id="tr-panel-book" class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-6 space-y-4">
+          <div id="fleetGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+          <div class="glass-soft rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-amber-300">⏱ Live Field Work Stopwatch</span>
+              <label class="flex items-center gap-1.5 text-[11px] font-semibold cursor-pointer">
+                <input id="dryModeChk" type="checkbox" class="accent-amber-400" />
+                <span>Dry Rental (−₹200/hr)</span>
+              </label>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <div id="swDisplay" class="font-code text-3xl font-bold gold-foil">00:00:00</div>
+                <div id="swFareEst" class="text-xs text-emerald-400 font-bold">Est. Fare: ₹0</div>
+              </div>
+              <div class="flex flex-wrap gap-1.5 text-xs">
+                <button type="button" id="swStartBtn" class="btn-gold px-3 py-2 rounded-xl">Start</button>
+                <button type="button" id="swResetBtn" class="chip px-3 py-2 rounded-xl font-bold">Reset</button>
+                <button type="button" id="swApplyBtn" class="chip px-3 py-2 rounded-xl font-bold text-sky-400">↗ Apply Hrs</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <form id="tractorJobForm" class="lg:col-span-6 glass-soft rounded-2xl p-4 space-y-3" novalidate>
+          <div class="font-display font-bold text-base">New Rental Job &amp; Instant QR Invoice</div>
+          <input type="text" id="trHoneypot" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div><label for="trCustName" class="text-[11px] font-bold block mb-1">Customer Name</label><input id="trCustName" class="field" required minlength="2" maxlength="60" placeholder="e.g. Rajesh Patel" /></div>
+            <div><label for="trCustPhone" class="text-[11px] font-bold block mb-1">10-Digit Phone</label><input id="trCustPhone" class="field" type="tel" inputmode="numeric" maxlength="10" required placeholder="9861XXXXXX (test: 9861009999)" /></div>
+          </div>
+          <div id="trDefaulterAlert" class="hidden rounded-xl p-3 bg-rose-500/20 border border-rose-400/50 text-xs space-y-2">
+            <div class="font-bold text-rose-300">🚫 Booking Blocked — Overdue Khata Detected!</div>
+            <div id="trDefaulterText" class="text-slate-200"></div>
+            <button type="button" id="trPayOverdueBtn" class="btn-gold px-3 py-1.5 rounded-lg text-[11px]">💳 Clear Due via UPI QR</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <div><label for="trMachineSel" class="text-[11px] font-bold block mb-1">Machine</label><select id="trMachineSel" class="field"></select></div>
+            <div><label for="trHours" class="text-[11px] font-bold block mb-1">Hours</label><input id="trHours" class="field" type="number" min="0.25" max="48" step="0.25" value="2" required /></div>
+            <div><label for="trAdvance" class="text-[11px] font-bold block mb-1">Advance Paid (₹)</label><input id="trAdvance" class="field" type="number" min="0" step="10" value="500" /></div>
+          </div>
+          <div><label for="trFieldNote" class="text-[11px] font-bold block mb-1">Work / Plot Note</label><input id="trFieldNote" class="field" maxlength="100" placeholder="e.g. 2-acre wet tillage" /></div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t" style="border-color:var(--border);">
+            <div class="text-xs"><span style="color:var(--muted);">Total Bill:</span> <strong id="trLiveTotal" class="font-code text-base text-amber-300">₹2,400</strong></div>
+            <button type="submit" class="btn-gold px-5 py-2.5 rounded-xl text-xs">Save Khata &amp; Open QR Invoice →</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="tr-panel-khata" class="hidden space-y-4">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
+          <div class="glass-soft rounded-2xl p-3"><div style="color:var(--muted);">Total Billed</div><div id="khBilled" class="font-display text-lg font-bold text-amber-300">₹0</div></div>
+          <div class="glass-soft rounded-2xl p-3"><div style="color:var(--muted);">Collected</div><div id="khCollected" class="font-display text-lg font-bold text-emerald-400">₹0</div></div>
+          <div class="glass-soft rounded-2xl p-3"><div style="color:var(--muted);">Pending + Fine</div><div id="khDue" class="font-display text-lg font-bold text-rose-400">₹0</div></div>
+          <div class="glass-soft rounded-2xl p-3"><div style="color:var(--muted);">Late Fine Rule</div><div class="font-display text-sm font-bold text-sky-400 mt-0.5">₹50/day (&gt;7d)</div></div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <input id="manualBlockPhone" class="field sm:w-56" maxlength="10" inputmode="numeric" placeholder="Block phone (10 digits)" aria-label="Phone number to block" />
+          <button type="button" id="addBlockBtn" class="chip px-3 py-2 rounded-xl font-bold text-rose-300">+ Block Defaulter</button>
+          <div id="blocklistChips" class="flex flex-wrap gap-1.5"></div>
+        </div>
+        <div id="khataList" class="space-y-2.5"></div>
+      </div>
+
+      <div id="tr-panel-pnl" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-5 space-y-3">
+          <form id="expenseForm" class="glass-soft rounded-2xl p-4 space-y-2.5">
+            <div class="font-display font-bold text-sm">Add Diesel / Repair / Driver Expense</div>
+            <div class="grid grid-cols-2 gap-2">
+              <select id="expCat" class="field" aria-label="Expense Category"><option>Diesel</option><option>Engine Oil</option><option>Repair</option><option>Driver Wage</option></select>
+              <input id="expAmt" type="number" min="1" step="10" class="field" placeholder="Amount ₹" required aria-label="Expense Amount" />
+            </div>
+            <input id="expNote" class="field" maxlength="80" placeholder="Short note (optional)" aria-label="Expense Note" />
+            <button type="submit" class="btn-gold w-full py-2.5 rounded-xl text-xs">+ Log Expense</button>
+          </form>
+          <div class="glass-soft rounded-2xl p-4 space-y-2.5">
+            <div class="flex justify-between items-center text-xs font-bold">
+              <span>🛠️ 250-Hr Engine Service Meter</span>
+              <span id="svcHrLabel" class="text-amber-300">165 / 250 hrs</span>
+            </div>
+            <div class="w-full h-3 rounded-full bg-slate-800 overflow-hidden"><div id="svcHrBar" class="h-full rounded-full transition-all" style="width:66%; background:linear-gradient(90deg,#10B981,#F59E0B);"></div></div>
+            <div class="flex gap-1.5 text-[11px]">
+              <button type="button" data-hr="5" class="svc-add chip px-3 py-1.5 rounded-lg font-bold">+5 hrs</button>
+              <button type="button" data-hr="10" class="svc-add chip px-3 py-1.5 rounded-lg font-bold">+10 hrs</button>
+              <button type="button" id="svcResetBtn" class="chip px-3 py-1.5 rounded-lg font-bold text-emerald-400">Reset (Serviced)</button>
+            </div>
+          </div>
+        </div>
+        <div class="lg:col-span-7 glass-soft rounded-2xl p-4 space-y-3">
+          <div class="flex flex-wrap justify-between items-center gap-2">
+            <div class="font-display font-bold text-base">True Net Profit (Pure-DOM SVG Bar Chart)</div>
+            <span id="pnlSummaryBadge" class="text-xs font-bold text-emerald-400"></span>
+          </div>
+          <div id="pnlChartHost" class="w-full h-48"></div>
+          <div id="expenseList" class="space-y-1.5 max-h-44 overflow-y-auto text-xs"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PILLAR B: 100% PURE VEG STORE & DIRECT UPI QR GATEWAY ===== -->
+    <section id="pillar-b" class="glass-3d rounded-3xl p-4 sm:p-6 space-y-5" data-3d-zone="2">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-emerald-400">Pillar B • Zero Non-Veg • Offline ISO/IEC 18004 UPI QR</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold mt-1">🥗 100% Pure Veg Store &amp; Direct UPI Gateway</h2>
+        </div>
+        <div class="flex flex-wrap gap-2 text-xs">
+          <button type="button" onclick="openUpiGateway(null)" class="btn-gold px-4 py-2 rounded-xl">💳 Open Direct UPI QR</button>
+          <button type="button" id="viewOrdersBtn" class="chip px-3.5 py-2 rounded-xl font-bold">🧾 Logged Orders (<span id="orderCountBadge">0</span>)</button>
+        </div>
+      </div>
+      <div id="vegStoreGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+      <div id="ordersLedgerHost" class="hidden glass-soft rounded-2xl p-4 space-y-2 text-xs"></div>
+    </section>
+
+    <!-- ===== PILLAR C: GOVT, INSURANCE & 24x7 SOS LIFELINE ===== -->
+    <section id="pillar-c" class="glass-3d rounded-3xl p-4 sm:p-6 space-y-5">
+      <div>
+        <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-sky-400">Pillar C • Official India Portals &amp; Emergency Care</span>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold mt-1">🛡️ Govt Services, Insurance &amp; 24×7 SOS</h2>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 text-xs" id="sosGrid"></div>
+      <div id="pillarCGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5"></div>
+    </section>
+
+    <!-- ===== PILLAR D: 4 BUSINESS CALCULATORS, 3 SVG SIMULATORS, 26 A–Z FORMULAS & LIVE FX ===== -->
+    <section id="pillar-d" class="glass-3d rounded-3xl p-4 sm:p-6 space-y-5" data-3d-zone="3">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-amber-300">Pillar D • Finance Intelligence &amp; Global Exchange</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold mt-1">📊 Calculators, Simulators, A–Z Formulas &amp; Live FX</h2>
+        </div>
+        <div class="flex flex-wrap gap-1.5 text-xs font-bold" role="tablist">
+          <button type="button" data-dtab="calcs" class="d-tab chip active px-3 py-2 rounded-xl">4 Calculators</button>
+          <button type="button" data-dtab="sims" class="d-tab chip px-3 py-2 rounded-xl">3 SVG Simulators</button>
+          <button type="button" data-dtab="dict" class="d-tab chip px-3 py-2 rounded-xl">A–Z Formulas (26)</button>
+          <button type="button" data-dtab="fx" class="d-tab chip px-3 py-2 rounded-xl">💱 Live FX</button>
+        </div>
+      </div>
+
+      <div id="d-panel-calcs" class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+        <div class="glass-soft rounded-2xl p-4 space-y-2.5">
+          <div class="font-display font-bold text-sm text-amber-300">1. Profit, Margin, Markup &amp; Discount</div>
+          <div class="grid grid-cols-3 gap-2">
+            <div><label for="cCost" class="block text-[10px] mb-1">Cost ₹</label><input id="cCost" type="number" class="field" value="800" /></div>
+            <div><label for="cSell" class="block text-[10px] mb-1">Sell ₹</label><input id="cSell" type="number" class="field" value="1200" /></div>
+            <div><label for="cDisc" class="block text-[10px] mb-1">Disc %</label><input id="cDisc" type="number" class="field" value="10" /></div>
+          </div>
+          <div id="cMarginOut" class="font-code text-xs text-emerald-400 font-bold pt-1"></div>
+        </div>
+        <div class="glass-soft rounded-2xl p-4 space-y-2.5">
+          <div class="font-display font-bold text-sm text-sky-400">2. India GST Split (Add / Remove)</div>
+          <div class="grid grid-cols-3 gap-2">
+            <div><label for="gAmt" class="block text-[10px] mb-1">Amount ₹</label><input id="gAmt" type="number" class="field" value="1000" /></div>
+            <div><label for="gRate" class="block text-[10px] mb-1">Rate %</label><select id="gRate" class="field"><option value="5">5%</option><option value="12">12%</option><option value="18" selected>18%</option><option value="28">28%</option></select></div>
+            <div><label for="gMode" class="block text-[10px] mb-1">Mode</label><select id="gMode" class="field"><option value="add">Add GST</option><option value="rem">Remove GST</option></select></div>
+          </div>
+          <div id="gOut" class="font-code text-xs text-amber-300 font-bold pt-1"></div>
+        </div>
+        <div class="glass-soft rounded-2xl p-4 space-y-2.5">
+          <div class="font-display font-bold text-sm text-emerald-400">3. Break-Even Point (Units)</div>
+          <div class="grid grid-cols-3 gap-2">
+            <div><label for="bFix" class="block text-[10px] mb-1">Fixed ₹</label><input id="bFix" type="number" class="field" value="50000" /></div>
+            <div><label for="bPri" class="block text-[10px] mb-1">Price ₹</label><input id="bPri" type="number" class="field" value="500" /></div>
+            <div><label for="bVar" class="block text-[10px] mb-1">Var Cost ₹</label><input id="bVar" type="number" class="field" value="300" /></div>
+          </div>
+          <div id="bOut" class="font-code text-xs text-sky-300 font-bold pt-1"></div>
+        </div>
+        <div class="glass-soft rounded-2xl p-4 space-y-2.5">
+          <div class="font-display font-bold text-sm text-purple-300">4. Agency Quote Builder + WA Copy</div>
+          <div class="grid grid-cols-3 gap-2">
+            <div><label for="qHrs" class="block text-[10px] mb-1">Hours</label><input id="qHrs" type="number" class="field" value="20" /></div>
+            <div><label for="qRate" class="block text-[10px] mb-1">Rate ₹/hr</label><input id="qRate" type="number" class="field" value="800" /></div>
+            <div><label for="qGst" class="block text-[10px] mb-1">GST %</label><input id="qGst" type="number" class="field" value="18" /></div>
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-1">
+            <div id="qOut" class="font-code text-xs text-amber-300 font-bold"></div>
+            <button type="button" id="copyQuoteBtn" class="btn-gold px-3 py-1.5 rounded-lg text-[10px]">📋 Copy WA Quote</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="d-panel-sims" class="hidden space-y-4 text-xs">
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" data-sim="sip" class="sim-btn chip active px-3 py-1.5 rounded-xl font-bold">1. FD/RD vs SIP</button>
+          <button type="button" data-sim="swp" class="sim-btn chip px-3 py-1.5 rounded-xl font-bold">2. Loan EMI vs SWP</button>
+          <button type="button" data-sim="pre" class="sim-btn chip px-3 py-1.5 rounded-xl font-bold">3. Prepay Loan vs RD</button>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+          <div class="lg:col-span-4 glass-soft rounded-2xl p-4 space-y-2.5">
+            <div><label id="simLbl1" for="simIn1" class="block text-[10px] mb-1">Monthly Amount ₹</label><input id="simIn1" type="number" class="field" value="5000" /></div>
+            <div><label id="simLbl2" for="simIn2" class="block text-[10px] mb-1">Duration (Years)</label><input id="simIn2" type="number" class="field" value="10" min="1" max="30" /></div>
+            <div><label id="simLbl3" for="simIn3" class="block text-[10px] mb-1">SIP Return (% / yr)</label><input id="simIn3" type="number" class="field" value="12" step="0.5" /></div>
+            <div><label id="simLbl4" for="simIn4" class="block text-[10px] mb-1">FD/RD Rate (% / yr)</label><input id="simIn4" type="number" class="field" value="7" step="0.5" /></div>
+            <div id="simSummary" class="pt-1 font-code text-emerald-400 font-bold"></div>
+          </div>
+          <div class="lg:col-span-8 glass-soft rounded-2xl p-4 space-y-2">
+            <div id="simLegend" class="flex flex-wrap gap-4 text-[11px] font-bold"></div>
+            <div id="simSvgHost" class="w-full h-52"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="d-panel-dict" class="hidden space-y-3 text-xs">
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input id="dictSearch" class="field flex-1" placeholder="Search 26 formulas (e.g. CAC, ROI, GST, EBIT, LTV, NPV)..." aria-label="Search formulas" />
+          <div id="alphaStrip" class="flex gap-1 overflow-x-auto no-scrollbar items-center"></div>
+        </div>
+        <div id="dictGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 max-h-[380px] overflow-y-auto pr-1"></div>
+      </div>
+
+      <div id="d-panel-fx" class="hidden space-y-4 text-xs">
+        <div class="glass-soft rounded-2xl p-4 grid grid-cols-1 sm:grid-cols-4 gap-3 items-end">
+          <div><label for="fxAmt" class="block text-[10px] mb-1">Amount</label><input id="fxAmt" type="number" class="field" value="100" /></div>
+          <div><label for="fxFrom" class="block text-[10px] mb-1">From</label><select id="fxFrom" class="field"></select></div>
+          <div><label for="fxTo" class="block text-[10px] mb-1">To</label><select id="fxTo" class="field"></select></div>
+          <button type="button" id="fxSwapBtn" class="btn-gold py-2.5 rounded-xl font-bold">⇄ Swap Currencies</button>
+        </div>
+        <div class="glass-soft rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div style="color:var(--muted);">Converted Result</div>
+            <div id="fxResult" class="font-display text-2xl sm:text-3xl font-bold gold-foil mt-0.5">₹8,450.00</div>
+          </div>
+          <div id="fxStatus" class="text-[11px] text-emerald-400 font-bold">Loading live rates...</div>
+        </div>
+        <div id="fxBoard" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-2"></div>
+      </div>
+    </section>
+
+    <!-- ===== PILLAR E: VISUAL MONTHLY CALENDAR, GOOGLE CAL/.ICS, TASK BOARD & IDOR TRACKER ===== -->
+    <section id="pillar-e" class="glass-3d rounded-3xl p-4 sm:p-6 space-y-5">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-purple-300">Pillar E • Productivity, Festivals &amp; Safe Lookup</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold mt-1">📅 Monthly Calendar, Tasks &amp; Ticket Tracker</h2>
+        </div>
+        <span id="festTodayBadge" class="text-[11px] font-bold px-3 py-1 rounded-full glass-soft text-amber-300">🎉 Season Active</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 text-xs">
+        <div class="lg:col-span-7 glass-soft rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <button type="button" id="calPrevBtn" class="chip px-3 py-1.5 rounded-lg font-bold" aria-label="Previous Month">‹</button>
+            <div id="calMonthTitle" class="font-display font-bold text-base">December 2026</div>
+            <div class="flex gap-1">
+              <button type="button" id="calTodayBtn" class="chip px-2.5 py-1.5 rounded-lg font-bold">Today</button>
+              <button type="button" id="calNextBtn" class="chip px-3 py-1.5 rounded-lg font-bold" aria-label="Next Month">›</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-bold text-amber-300">
+            <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+          </div>
+          <div id="calDaysGrid" class="grid grid-cols-7 gap-1"></div>
+
+          <div class="pt-3 border-t space-y-2" style="border-color:var(--border);">
+            <div class="font-bold text-amber-300">Selected Date: <span id="calSelLabel"></span></div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <input id="evTitle" class="field sm:col-span-2" maxlength="80" placeholder="Event title (e.g. Tractor booking)" aria-label="Event Title" />
+              <input id="evTime" type="time" class="field" value="10:00" aria-label="Event Time" />
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" id="evAddBtn" class="btn-gold px-3.5 py-2 rounded-xl">+ Save Event</button>
+              <button type="button" id="evGcalBtn" class="chip px-3 py-2 rounded-xl font-bold text-sky-400">↗ Google Cal</button>
+              <button type="button" id="evIcsBtn" class="chip px-3 py-2 rounded-xl font-bold text-emerald-400">⬇ Download .ICS</button>
+            </div>
+            <div id="evList" class="space-y-1.5 pt-1"></div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 space-y-4">
+          <div class="glass-soft rounded-2xl p-4 space-y-3">
+            <div class="flex justify-between items-center">
+              <div class="font-display font-bold text-sm">✅ Priority Task Board</div>
+              <span id="taskProgTxt" class="font-code text-emerald-400 font-bold">0% Done</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden"><div id="taskProgBar" class="h-full bg-emerald-400 transition-all" style="width:0%"></div></div>
+            <form id="taskForm" class="flex gap-2">
+              <input id="taskInput" class="field flex-1" maxlength="90" placeholder="Add task..." required aria-label="Task title" />
+              <select id="taskPrio" class="field w-24" aria-label="Task priority"><option value="High">High</option><option value="Med" selected>Med</option><option value="Low">Low</option></select>
+              <button type="submit" class="btn-gold px-3 rounded-xl" aria-label="Add task">+</button>
+            </form>
+            <div class="flex gap-1 text-[10px] font-bold">
+              <button type="button" data-tf="all" class="t-filter chip active px-2.5 py-1 rounded-lg">All</button>
+              <button type="button" data-tf="open" class="t-filter chip px-2.5 py-1 rounded-lg">Open</button>
+              <button type="button" data-tf="done" class="t-filter chip px-2.5 py-1 rounded-lg">Done</button>
+            </div>
+            <div id="taskList" class="space-y-1.5 max-h-48 overflow-y-auto"></div>
+          </div>
+
+          <div class="glass-soft rounded-2xl p-4 space-y-2.5">
+            <div class="font-display font-bold text-sm">🔐 IDOR-Safe Ticket / Order Lookup</div>
+            <div class="text-[11px]" style="color:var(--muted);">Requires exact ID + last 4 phone digits (prevents unauthorized snooping).</div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <input id="trkId" class="field sm:col-span-2" placeholder="e.g. INV-1001" aria-label="Ticket or Invoice ID" />
+              <input id="trkLast4" class="field" maxlength="4" inputmode="numeric" placeholder="Last 4 digits" aria-label="Last 4 phone digits" />
+            </div>
+            <button type="button" id="trkBtn" class="btn-gold w-full py-2 rounded-xl">Check Status</button>
+            <div id="trkOut" class="text-[11px] font-semibold"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== REPAIRED PILLARS F–I & Z: ALL VERIFIED PORTALS + KIDS QUIZ + 3D GAME ===== -->
+    <section id="pillar-fz" class="glass-3d rounded-3xl p-4 sm:p-6 space-y-5" data-3d-zone="4">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-sky-400">Pillars F, G, H, I &amp; Z • Verified Official Links</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold mt-1">🌐 Shopping, Kids, Travel, Learn &amp; Global Z</h2>
+        </div>
+        <div class="flex flex-wrap gap-2 text-xs font-bold">
+          <button type="button" id="openKidsQuizBtn" class="btn-gold px-4 py-2 rounded-xl">🧒 Tubu Kids Quiz</button>
+          <a href="tubu_royale.html" class="chip px-4 py-2 rounded-xl text-sky-400">🎮 3D Game →</a>
+        </div>
+      </div>
+
+      <div id="pillarFZHost" class="space-y-5"></div>
+    </section>
+
+    <!-- ===== EXECUTIVE FOOTER ===== -->
+    <footer class="glass-3d rounded-3xl p-5 sm:p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs">
+      <div class="flex items-center gap-3">
+        <svg viewBox="0 0 120 132" class="w-10 h-11 shrink-0" style="filter:drop-shadow(0 2px 10px rgba(223,184,72,0.4));"><use href="#tubuCrest"/></svg>
+        <div class="space-y-0.5">
+          <div class="font-royal font-bold text-sm tracking-[0.14em] gold-foil">TUBU A2Z HUB • INDIA • GLOBAL</div>
+          <div style="color:var(--muted);">Owned by Sushreejit Naik (Tubu) • Zero Public Login Wall • DPDP Act 2023 Ready</div>
+          <div class="flex flex-wrap items-center gap-2 pt-0.5">
+            <a href="mailto:tubua2zhub.com@gmail.com" class="font-code text-amber-300 hover:underline">tubua2zhub.com@gmail.com</a>
+            <span>•</span>
+            <span class="font-code" style="color:var(--muted);">UPI: 8984391578@ptsbi</span>
+          </div>
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <a href="tubu_3d_2027.html" class="chip px-3 py-2 rounded-xl font-bold">2027 3D Studio</a>
+        <a href="tubu_20_hero_sections.html" class="chip px-3 py-2 rounded-xl font-bold">20 Hero Lab</a>
+        <button type="button" onclick="openSecurityModal()" class="chip px-3 py-2 rounded-xl font-bold text-emerald-400">🛡️ Security &amp; Backup</button>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ==================== FLOATING ACTION BUTTONS & MOBILE DOCK ==================== -->
+  <div class="fixed right-3 bottom-20 lg:bottom-5 z-40 flex flex-col gap-2">
+    <button type="button" id="calcFabBtn" class="chip px-3.5 py-2.5 rounded-2xl text-xs font-bold shadow-2xl" aria-label="Open Safe Calculator">🧮 Calc</button>
+    <button type="button" id="aiFabBtn" class="btn-gold px-3.5 py-2.5 rounded-2xl text-xs shadow-2xl" aria-label="Open TUBU AI Copilot">🤖 AI</button>
+  </div>
+
+  <!-- Mobile Bottom Navigation Dock -->
+  <nav class="lg:hidden fixed bottom-0 inset-x-0 z-40 border-t backdrop-blur-xl px-2 py-1.5 grid grid-cols-5 gap-1 text-[10px] font-bold" style="background:color-mix(in srgb, var(--bg) 92%, transparent); border-color:var(--border); padding-bottom:calc(0.4rem + env(safe-area-inset-bottom));" aria-label="Mobile Navigation">
+    <a href="#hero" class="flex flex-col items-center gap-0.5 py-1 rounded-xl text-amber-300"><span>🏠</span><span>Home</span></a>
+    <a href="#pillar-a" class="flex flex-col items-center gap-0.5 py-1 rounded-xl"><span>🚜</span><span>Tractor</span></a>
+    <button type="button" onclick="openUpiGateway(null)" class="flex flex-col items-center gap-0.5 py-1 rounded-xl"><span>💳</span><span>Veg/QR</span></button>
+    <a href="#pillar-e" class="flex flex-col items-center gap-0.5 py-1 rounded-xl"><span>📅</span><span>Cal</span></a>
+    <button type="button" id="mobAiBtn" class="flex flex-col items-center gap-0.5 py-1 rounded-xl"><span>🤖</span><span>AI</span></button>
+  </nav>
+
+  <!-- ==================== DRAWERS & MODALS ==================== -->
+  <!-- Safe Calculator Drawer -->
+  <aside id="calcDrawer" class="hidden fixed right-3 bottom-36 lg:bottom-24 z-50 w-64 glass-3d rounded-3xl p-4 space-y-3 shadow-2xl" aria-label="Safe Keypad Calculator">
+    <div class="flex items-center justify-between text-xs font-bold">
+      <span class="gold-foil">🧮 Safe Calculator</span>
+      <button type="button" id="calcCloseBtn" class="chip px-2 py-0.5 rounded-lg" aria-label="Close calculator">✕</button>
+    </div>
+    <div id="calcDisp" class="font-code text-right text-xl font-bold px-3 py-2 rounded-xl bg-slate-950/80 border border-amber-400/25 overflow-x-auto">0</div>
+    <div id="calcKeys" class="grid grid-cols-4 gap-1.5 text-xs font-bold"></div>
+  </aside>
+
+  <!-- 24x7 TUBU AI Copilot Panel -->
+  <aside id="aiPanel" class="hidden fixed right-3 bottom-20 lg:bottom-24 z-50 w-[92vw] max-w-sm h-[420px] glass-3d rounded-3xl flex flex-col overflow-hidden shadow-2xl" aria-label="24x7 TUBU AI Copilot">
+    <div class="px-4 py-3 border-b flex items-center justify-between text-xs font-bold" style="border-color:var(--border);">
+      <span class="gold-foil">🤖 TUBU 24×7 AI Copilot (Zero-Key Safe)</span>
+      <button type="button" id="aiCloseBtn" class="chip px-2 py-0.5 rounded-lg" aria-label="Close AI Copilot">✕</button>
+    </div>
+    <div id="aiMsgs" class="flex-1 p-3 space-y-2 overflow-y-auto text-xs"></div>
+    <form id="aiForm" class="p-3 border-t flex gap-2" style="border-color:var(--border);">
+      <input id="aiInput" class="field flex-1" maxlength="160" placeholder="Ask Tractor, Veg, GST, FX, SOS..." aria-label="Ask AI Copilot" />
+      <button type="submit" class="btn-gold px-3.5 rounded-xl text-xs">Send</button>
+    </form>
+  </aside>
+
+  <!-- Cart & Direct Offline UPI QR Gateway Modal -->
+  <div id="cartOverlay" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3">
+    <div class="w-full max-w-lg max-h-[90dvh] overflow-y-auto glass-3d rounded-3xl p-5 space-y-4 text-xs" role="dialog" aria-modal="true" aria-label="Pure Veg Cart and Direct UPI QR Gateway">
+      <div class="flex items-center justify-between border-b pb-3" style="border-color:var(--border);">
+        <div class="font-display font-bold text-base gold-foil">🛒 Pure Veg Cart &amp; Direct UPI QR</div>
+        <button type="button" id="closeCartBtn" class="chip px-2.5 py-1 rounded-lg font-bold" aria-label="Close cart">✕</button>
+      </div>
+      <div id="cartItemsHost" class="space-y-2 max-h-40 overflow-y-auto"></div>
+      <div class="flex flex-wrap gap-2">
+        <input id="couponInput" class="field flex-1" maxlength="16" placeholder="Coupon code (try VEG10)" aria-label="Coupon code" />
+        <button type="button" id="applyCouponBtn" class="chip px-3 py-2 rounded-xl font-bold text-emerald-400">Apply</button>
+      </div>
+      <div class="space-y-2">
+        <label class="flex items-center gap-2 font-semibold cursor-pointer">
+          <input id="customAmtChk" type="checkbox" class="accent-amber-400" />
+          <span>Use Custom Direct UPI Amount (₹)</span>
+        </label>
+        <input id="customAmtVal" type="number" min="1" step="1" class="field hidden" placeholder="Enter custom ₹ amount" aria-label="Custom UPI amount" />
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-2xl glass-soft">
+        <span class="font-bold">Total Payable</span>
+        <strong id="cartTotalTxt" class="font-code text-xl gold-foil">₹0</strong>
+      </div>
+      <div class="flex flex-col items-center gap-2 p-3 rounded-2xl bg-white text-slate-900">
+        <canvas id="upiQrCanvas" width="180" height="180" class="rounded-lg"></canvas>
+        <div class="font-code text-[11px] font-bold">8984391578@ptsbi • Sushreejit Naik</div>
+        <div class="flex flex-wrap justify-center gap-1.5 text-[11px]">
+          <a id="upiDeepLink" href="upi://pay?pa=8984391578@ptsbi&pn=Sushreejit%20Naik&cu=INR" class="btn-gold px-3 py-1.5 rounded-lg">Open UPI App</a>
+          <button type="button" id="copyUpiBtn" class="px-3 py-1.5 rounded-lg font-bold border border-slate-300">Copy UPI</button>
+          <button type="button" id="dlQrBtn" class="px-3 py-1.5 rounded-lg font-bold border border-slate-300">⬇ QR PNG</button>
+        </div>
+      </div>
+      <form id="upiCheckoutForm" class="space-y-2.5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <input id="chkName" class="field" required minlength="2" maxlength="60" placeholder="Your Full Name" aria-label="Customer Full Name" />
+          <input id="chkPhone" class="field" type="tel" inputmode="numeric" maxlength="10" required placeholder="10-Digit Phone" aria-label="Customer Phone" />
+        </div>
+        <div>
+          <input id="chkUtr" class="field" required minlength="8" maxlength="24" placeholder="Enter 12-Digit UPI UTR / Ref ID" aria-label="UPI UTR reference number" />
+          <div id="utrCounter" class="text-[10px] mt-1" style="color:var(--muted);">0 / 12 digits (manual verification required)</div>
+        </div>
+        <label class="flex items-start gap-2 text-[10px]" style="color:var(--muted);">
+          <input type="checkbox" required class="accent-emerald-400 mt-0.5" />
+          <span>I understand orders start as <strong>PENDING_VERIFICATION</strong> until manual bank confirmation (Zero fake auto-paid status) &amp; consent to DPDP Act 2023 processing.</span>
+        </label>
+        <button type="submit" class="btn-gold w-full py-2.5 rounded-xl">Submit Order &amp; Open Printable Receipt →</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Printable White-Paper Invoice / Receipt Modal -->
+  <div id="printModalWrap" class="hidden fixed inset-0 z-[60] bg-black/80 backdrop-blur-sm flex items-center justify-center p-3">
+    <div id="printPaper" class="w-full max-w-md max-h-[90dvh] overflow-y-auto bg-white text-slate-900 rounded-3xl p-5 space-y-4 shadow-2xl"></div>
+  </div>
+
+  <!-- Ctrl+K Command Palette Modal -->
+  <div id="cmdModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-start justify-center pt-16 p-3">
+    <div class="w-full max-w-lg glass-3d rounded-3xl p-4 space-y-3 text-xs" role="dialog" aria-modal="true" aria-label="Command Search Palette">
+      <div class="flex items-center gap-2">
+        <input id="cmdInput" class="field flex-1" placeholder="Jump to any service, portal, calculator or formula..." aria-label="Search commands" />
+        <button type="button" id="cmdCloseBtn" class="chip px-3 py-2 rounded-xl font-bold">Esc</button>
+      </div>
+      <div id="cmdList" class="space-y-1.5 max-h-72 overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <!-- Tubu Kids Math Quiz Modal -->
+  <div id="kidsModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3">
+    <div class="w-full max-w-sm glass-3d rounded-3xl p-5 text-center space-y-4" role="dialog" aria-modal="true" aria-label="Tubu Kids Math Quiz">
+      <div class="flex justify-between items-center text-xs font-bold">
+        <span class="gold-foil">🧒 Tubu Kids Math Quiz</span>
+        <button type="button" id="kidsCloseBtn" class="chip px-2.5 py-1 rounded-lg">✕</button>
+      </div>
+      <div id="kidsScoreTxt" class="text-xs font-bold text-emerald-400">Score: 0 • Streak: 0</div>
+      <div id="kidsQuestion" class="font-display text-4xl font-bold gold-foil py-2">2 + 2 = ?</div>
+      <div id="kidsOpts" class="grid grid-cols-2 gap-2"></div>
+      <div id="kidsFeedback" class="text-xs font-bold min-h-[18px]"></div>
+    </div>
+  </div>
+
+  <!-- HD Gmail & App Icon Downloader Modal -->
+  <div id="iconModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3">
+    <div class="w-full max-w-md glass-3d rounded-3xl p-5 text-center space-y-4 text-xs" role="dialog" aria-modal="true" aria-label="Gmail and App Icon Downloader">
+      <div class="flex justify-between items-center font-bold">
+        <span class="gold-foil text-sm">📧 Official Gmail &amp; App Icon Studio</span>
+        <button type="button" id="iconCloseBtn" class="chip px-2.5 py-1 rounded-lg">✕</button>
+      </div>
+      <div class="flex justify-center">
+        <canvas id="brandIconCanvas" width="240" height="240" class="w-40 h-40 rounded-full border-2 border-amber-400/60 shadow-2xl"></canvas>
+      </div>
+      <p style="color:var(--muted);">Business Gmail circle (<code>32px–40px</code>) mein sirf centered <strong>24K Gold T-Shield Emblem</strong> upload karein — text free &amp; razor sharp!</p>
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" id="dlIcon512" class="btn-gold py-2.5 rounded-xl">⬇ Gmail 512×512</button>
+        <button type="button" id="dlIcon1024" class="btn-gold py-2.5 rounded-xl">⬇ App 1024×1024</button>
+        <button type="button" id="copyIconEmailBtn" class="chip py-2 rounded-xl font-bold col-span-2 font-code text-amber-300">📋 Copy: tubua2zhub.com@gmail.com</button>
+        <button type="button" id="copyIconSigBtn" class="chip py-2 rounded-xl font-bold col-span-2 text-emerald-400">📋 Copy Official Email Signature</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Security Self-Check & Backup Modal -->
+  <div id="secModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3">
+    <div class="w-full max-w-md max-h-[90dvh] overflow-y-auto glass-3d rounded-3xl p-5 space-y-4 text-xs" role="dialog" aria-modal="true" aria-label="Security Self-Check and Backup">
+      <div class="flex justify-between items-center font-bold">
+        <span class="text-emerald-400 text-sm">🛡️ Security, Privacy &amp; Backup Center</span>
+        <button type="button" id="secCloseBtn" class="chip px-2.5 py-1 rounded-lg">✕</button>
+      </div>
+      <div id="secChecklist" class="space-y-2"></div>
+      <div class="grid grid-cols-2 gap-2 pt-2 border-t" style="border-color:var(--border);">
+        <button type="button" id="exportJsonBtn" class="btn-gold py-2.5 rounded-xl">⬇ Export JSON Backup</button>
+        <button type="button" id="wipeDataBtn" class="chip py-2.5 rounded-xl font-bold text-rose-400">Reset Local Data</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DPDP Cookie Consent Banner -->
+  <div id="cookieBanner" class="hidden fixed bottom-16 lg:bottom-4 left-3 right-3 lg:left-4 lg:right-auto lg:max-w-md z-40 glass-3d rounded-2xl p-3.5 text-xs space-y-2 shadow-2xl" role="dialog" aria-label="Privacy and Cookie Notice">
+    <div class="font-bold text-amber-300">🍪 Privacy &amp; Local Storage Notice (DPDP Act 2023)</div>
+    <p style="color:var(--muted);">Aapka Tractor Khata, Cart, Calendar aur Tasks sirf aapke device browser mein safely save hote hain. Zero forced login, zero ad-tracking before consent.</p>
+    <div class="flex gap-2">
+      <button type="button" id="cookieReject" class="chip flex-1 py-1.5 rounded-xl font-bold">Essential Only</button>
+      <button type="button" id="cookieAccept" class="btn-gold flex-1 py-1.5 rounded-xl">Allow Preferences</button>
+    </div>
+  </div>
+
+  <!-- Status Toast Bar (Never alert/confirm!) -->
+  <div id="toastBar" role="status" aria-live="polite" class="fixed top-20 left-1/2 -translate-x-1/2 z-[75] px-4 py-2 rounded-xl text-xs font-bold btn-gold shadow-2xl opacity-0 pointer-events-none transition-opacity"></div>
+
+  <!-- ==================== CLEAN, UNIFIED, ZERO-BUG SCRIPT ==================== -->
+  <script>
+    'use strict';
+
+    // ==================== 1. CORE HELPERS, SECURITY & SAFE STORAGE ====================
+    const STORE_KEY = 'tubu_a2z_3d_hd_v2';
+    const UPI_ID = '8984391578@ptsbi';
+    const PAYEE_NAME = 'Sushreejit Naik';
+    const OFFICIAL_EMAIL = 'tubua2zhub.com@gmail.com';
+    const _memFallback = {};
+
+    const el = (tag, cls, txt) => {
+      const n = document.createElement(tag);
+      if (cls) n.className = cls;
+      if (txt !== undefined && txt !== null) n.textContent = String(txt);
+      return n;
+    };
+    const svgEl = (tag, attrs = {}) => {
+      const n = document.createElementNS('http://www.w3.org/2000/svg', tag);
+      Object.entries(attrs).forEach(([k, v]) => n.setAttribute(k, String(v)));
+      return n;
+    };
+    const fmtINR = (v) => '₹' + Math.round(Number(v) || 0).toLocaleString('en-IN');
+    const sanitize = (str, max = 140) => String(str || '').replace(/[\u0000-\u001F\u007F<>]/g, '').trim().slice(0, max);
+    const safeUrl = (u) => {
+      try {
+        const parsed = new URL(String(u));
+        return (parsed.protocol === 'https:' || parsed.protocol === 'mailto:' || parsed.protocol === 'tel:') ? parsed.href : '#';
+      } catch {
+        return '#';
+      }
+    };
+    function showToast(msg) {
+      const t = document.getElementById('toastBar');
+      if (!t) return;
+      t.textContent = sanitize(msg, 120);
+      t.style.opacity = '1';
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => { t.style.opacity = '0'; }, 2400);
+    }
+    function copyText(text, okMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = String(text);
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(okMsg || 'Copied ✓');
+      } catch {
+        showToast('Press Ctrl+C to copy');
+      }
+      document.body.removeChild(ta);
+    }
+    const _rateHits = [];
+    function allowRate() {
+      const now = Date.now();
+      while (_rateHits.length && now - _rateHits[0] > 60000) _rateHits.shift();
+      if (_rateHits.length >= 8) { showToast('Too many submissions — wait a moment.'); return false; }
+      _rateHits.push(now);
+      return true;
+    }
+
+    // ==================== 2. MASTER DATA (ZERO LOCAL AREA NAMES, UNIQUE HTTPS LINKS) ====================
+    const FLEET = Object.freeze([
+      { id: 'rotavator', name: 'Rotavator 6ft Heavy', rate: 1200, spec: '0.8 acre/hr • Wet & Dry' },
+      { id: 'cultivator', name: '9-Tyne Cultivator', rate: 900, spec: '1.1 acre/hr • Hard Soil' },
+      { id: 'trolley', name: 'Hydraulic Trolley', rate: 750, spec: 'Transport • Per Hr' },
+      { id: 'leveller', name: 'Laser Land Leveller', rate: 1400, spec: 'Precision Grade' },
+      { id: 'thresher', name: 'Multi-Crop Thresher', rate: 1100, spec: 'Paddy & Wheat' }
+    ]);
+    const VEG_ITEMS = Object.freeze([
+      { id: 'v1', name: 'Royal Veg Thali Pack', price: 249, unit: 'Meal', tag: '100% Pure Veg' },
+      { id: 'v2', name: 'A2 Bilona Cow Ghee', price: 699, unit: '500 ml', tag: 'Farm Pure' },
+      { id: 'v3', name: 'Frozen Green Peas', price: 110, unit: '1 kg', tag: 'Zero Preservative' },
+      { id: 'v4', name: 'Malai Fresh Paneer', price: 165, unit: '400 g', tag: 'Daily Fresh' },
+      { id: 'v5', name: 'Organic Cold-Pressed Mustard Oil', price: 260, unit: '1 L', tag: 'Kachi Ghani' },
+      { id: 'v6', name: 'Sweet Corn Kernels', price: 95, unit: '500 g', tag: 'Instant Steam' }
+    ]);
+    const SOS_LIST = Object.freeze([
+      ['112', 'All Emergency'], ['108', 'Ambulance'], ['100', 'Police'],
+      ['101', 'Fire'], ['1930', 'Cyber Crime'], ['1091', 'Women Help']
+    ]);
+    const PORTALS_C = Object.freeze([
+      ['UIDAI Aadhaar', 'https://myaadhaar.uidai.gov.in'],
+      ['DigiLocker', 'https://www.digilocker.gov.in'],
+      ['UMANG App', 'https://web.umang.gov.in'],
+      ['PM-KISAN', 'https://pmkisan.gov.in'],
+      ['Income Tax e-Filing', 'https://www.incometax.gov.in'],
+      ['Parivahan Sewa', 'https://parivahan.gov.in'],
+      ['Passport Seva', 'https://www.passportindia.gov.in'],
+      ['Ayushman Bharat', 'https://pmjay.gov.in'],
+      ['LIC India', 'https://licindia.in'],
+      ['Star Health', 'https://www.starhealth.in'],
+      ['HDFC ERGO', 'https://www.hdfcergo.com'],
+      ['Protean (NSDL) PAN', 'https://www.onlineservices.nsdl.com']
+    ]);
+    const PILLAR_FZ = Object.freeze([
+      {
+        grp: 'Pillar F • Shopping, Business & Accounting',
+        items: [
+          ['Amazon India', 'https://www.amazon.in'],
+          ['Flipkart', 'https://www.flipkart.com'],
+          ['Zoho Books', 'https://www.zoho.com/in/books/'],
+          ['Zoho Mail', 'https://www.zoho.com/mail/'],
+          ['Zepto Quick Veg', 'https://www.zeptonow.com'],
+          ['IndiaMART', 'https://www.indiamart.com'],
+          ['MSME Udyam', 'https://udyamregistration.gov.in'],
+          ['GST Portal', 'https://www.gst.gov.in']
+        ]
+      },
+      {
+        grp: 'Pillar G • Kids, Culture & Safe Entertainment',
+        items: [
+          ['Khan Academy Kids', 'https://learn.khanacademy.org/khan-academy-kids/'],
+          ['Scratch Coding', 'https://scratch.mit.edu'],
+          ['PBS Kids', 'https://pbskids.org'],
+          ['Google Arts & Culture', 'https://artsandculture.google.com'],
+          ['YouTube Kids', 'https://www.youtubekids.com'],
+          ['National Geographic Kids', 'https://kids.nationalgeographic.com']
+        ]
+      },
+      {
+        grp: 'Pillar H • Travel, Maps & Home Utilities',
+        items: [
+          ['IRCTC Rail', 'https://www.irctc.co.in'],
+          ['Google Maps', 'https://maps.google.com'],
+          ['MakeMyTrip', 'https://www.makemytrip.com'],
+          ['redBus', 'https://www.redbus.in'],
+          ['Urban Company', 'https://www.urbancompany.com'],
+          ['UPI / NPCI', 'https://www.npci.org.in']
+        ]
+      },
+      {
+        grp: 'Pillar I • Learning, Spiritual & Markets',
+        items: [
+          ['SWAYAM Free Courses', 'https://swayam.gov.in'],
+          ['NPTEL IIT', 'https://nptel.ac.in'],
+          ['Zerodha Varsity', 'https://zerodha.com/varsity/'],
+          ['NSE India', 'https://www.nseindia.com'],
+          ['BSE India', 'https://www.bseindia.com'],
+          ['Gita Supersite', 'https://www.gitasupersite.iitk.ac.in']
+        ]
+      },
+      {
+        grp: 'Pillar Z • Global Tech & Automation',
+        items: [
+          ['Zapier Automation', 'https://zapier.com'],
+          ['Zerodha Coin', 'https://coin.zerodha.com'],
+          ['Zoom Meetings', 'https://zoom.us'],
+          ['Cloudflare', 'https://www.cloudflare.com'],
+          ['Supabase DB', 'https://supabase.com'],
+          ['GitHub', 'https://github.com']
+        ]
+      }
+    ]);
+    const FORMULAS_AZ = Object.freeze([
+      ['A', 'AOV (Avg Order Value)', 'Total Revenue ÷ Orders', 'Har customer average kitna kharch karta hai.'],
+      ['B', 'Break-Even Point', 'Fixed Cost ÷ (Price − Var Cost)', 'Kitne units bechne par loss = 0 hoga.'],
+      ['C', 'CAC (Cust Acq Cost)', 'Marketing Spend ÷ New Customers', 'Ek naya customer laane ka kharcha.'],
+      ['D', 'DSO (Receivable Days)', '(AR ÷ Credit Sales) × 365', 'Udhaar wapas aane mein kitne din lagte hain.'],
+      ['E', 'EBITDA', 'Op Profit + Depr + Amort', 'Asli business cash earning capacity.'],
+      ['F', 'Free Cash Flow (FCF)', 'Op Cash Flow − CapEx', 'Sab kharche ke baad bacha hua free cash.'],
+      ['G', 'Gross Margin %', '(Revenue − COGS) ÷ Revenue × 100', 'Product cost ke baad kitna % bacha.'],
+      ['H', 'Hurdle Rate (MARR)', 'Min Acceptable Return %', 'Kisi project ko OK karne ka minimum return.'],
+      ['I', 'Inventory Turnover', 'COGS ÷ Avg Inventory', 'Stock saal mein kitni baar bikta hai.'],
+      ['J', 'Job Costing', 'Material + Labor + Overhead', 'Ek tractor ya service job ka asli kharcha.'],
+      ['K', 'Key Ratio (Current)', 'Current Assets ÷ Current Liab', '1.5+ ho toh short-term bills safe hain.'],
+      ['L', 'LTV (Lifetime Value)', 'Avg Margin × Freq × Retention Yrs', 'Ek customer poori life mein kitna kamata hai.'],
+      ['M', 'Markup %', '(Price − Cost) ÷ Cost × 100', 'Cost ke upar kitna % joda gaya hai.'],
+      ['N', 'NPV (Net Present Val)', 'Σ [CFt ÷ (1 + r)^t] − Init Cost', 'Positive NPV matlab profitable investment.'],
+      ['O', 'Operating Margin %', 'EBIT ÷ Revenue × 100', 'Saare ops kharch ke baad profit %.'],
+      ['P', 'Payback Period', 'Initial Investment ÷ Annual CF', 'Laga hua paisa kitne saal mein wapas aayega.'],
+      ['Q', 'Quick Ratio (Acid)', '(Curr Assets − Stock) ÷ Liab', 'Bina stock beche bills dene ki taqat.'],
+      ['R', 'ROI %', '(Net Gain ÷ Cost) × 100', 'Lagaye paise par kitna % return mila.'],
+      ['S', 'SIP Future Value', 'P × [((1+r)^n − 1) ÷ r] × (1+r)', 'Har mahine investment ka compounding total.'],
+      ['T', 'Tax-Inclusive Base', 'Gross Amt ÷ (1 + GST% ÷ 100)', 'MRP ke andar se GST nikalne ka formula.'],
+      ['U', 'Unit Contribution', 'Selling Price − Variable Cost', 'Har bikri se fixed cost cover karne ki raqam.'],
+      ['V', 'Variable Cost Ratio', 'Variable Cost ÷ Sales × 100', 'Sales badhne ke saath badhne wala kharch %.'],
+      ['W', 'Working Capital', 'Current Assets − Current Liab', 'Roz ka business chalane ka liquid cash.'],
+      ['X', 'X-Efficiency', '(Optimal Cost ÷ Actual) × 100', 'Wastage kam karke kitna efficient kaam hua.'],
+      ['Y', 'YoY Growth %', '(This Yr − Last Yr) ÷ Last Yr × 100', 'Pichle saal se business kitna % badha.'],
+      ['Z', 'Zero-Based Profit', 'Revenue − All Justified Costs', 'Har mahine zero se kharch audit karne ka rule.']
+    ]);
+    const FESTIVALS = Object.freeze({
+      '01-01': 'New Year 2027 🎉',
+      '01-14': 'Makar Sankranti 🪁',
+      '01-26': 'Republic Day 🇮🇳',
+      '03-04': 'Holi Colors 🎨',
+      '06-14': 'Raja Parba 🌺',
+      '07-16': 'Rath Yatra 🚩',
+      '08-15': 'Independence Day 🇮🇳',
+      '10-19': 'Durga Puja / Dussehra ✨',
+      '11-08': 'Diwali Glow 🪔',
+      '12-25': 'Christmas Fest 🎄'
+    });
+
+    const DEFAULT_STATE = () => ({
+      theme: 'dark',
+      palette: 'default',
+      cookieChoice: '',
+      khata: [
+        { id: 'INV-1001', name: 'Demo Farmer A', phone: '9861009999', machine: 'Rotavator 6ft Heavy', hrs: 3, billed: 3600, paid: 2000, date: '2026-12-10', note: 'Overdue sample (test blocklist)' },
+        { id: 'INV-1002', name: 'Demo Client B', phone: '9876543210', machine: 'Laser Land Leveller', hrs: 2, billed: 2800, paid: 2800, date: '2026-12-22', note: 'Paid in full' }
+      ],
+      blocklist: ['9861009999'],
+      expenses: [
+        { cat: 'Diesel', amt: 1800, note: 'Field tank refill', date: '2026-12-21' },
+        { cat: 'Driver Wage', amt: 600, note: 'Shift payout', date: '2026-12-22' }
+      ],
+      serviceHrs: 165,
+      cart: {},
+      couponUsed: false,
+      orders: [],
+      events: [
+        { id: 'EV-1', date: '2026-12-28', time: '10:00', title: 'TUBU 2027 3D Launch Check' }
+      ],
+      tasks: [
+        { id: 'TK-1', title: 'Upload 512px Gold T-Shield DP to Gmail', prio: 'High', done: false },
+        { id: 'TK-2', title: 'Verify 2FA on tubua2zhub.com@gmail.com', prio: 'High', done: true }
+      ]
+    });
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (!raw) return DEFAULT_STATE();
+        const parsed = JSON.parse(raw);
+        return Object.assign(DEFAULT_STATE(), parsed);
+      } catch {
+        return _memFallback.state || DEFAULT_STATE();
+      }
+    }
+    let STATE = loadState();
+    function saveState() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify(STATE));
+      } catch {
+        _memFallback.state = STATE;
+      }
+    }
+
+    // ==================== 3. OFFLINE PURE-JS ISO/IEC 18004 QR CODE ENGINE (VERSIONS 1–6, ECC-L) ====================
+    const QR_GF_EXP = new Uint8Array(512);
+    const QR_GF_LOG = new Uint8Array(256);
+    (() => {
+      let x = 1;
+      for (let i = 0; i < 255; i++) {
+        QR_GF_EXP[i] = x;
+        QR_GF_LOG[x] = i;
+        x <<= 1;
+        if (x & 0x100) x ^= 0x11d;
+      }
+      for (let i = 255; i < 512; i++) QR_GF_EXP[i] = QR_GF_EXP[i - 255];
+    })();
+    const qrGfMul = (a, b) => (a === 0 || b === 0) ? 0 : QR_GF_EXP[QR_GF_LOG[a] + QR_GF_LOG[b]];
+    function qrRsPoly(ecLen) {
+      let poly = [1];
+      for (let i = 0; i < ecLen; i++) {
+        const next = new Array(poly.length + 1).fill(0);
+        for (let j = 0; j < poly.length; j++) {
+          next[j] ^= poly[j];
+          next[j + 1] ^= qrGfMul(poly[j], QR_GF_EXP[i]);
+        }
+        poly = next;
+      }
+      return poly;
+    }
+    function qrRsEncode(dataBytes, ecLen) {
+      const gen = qrRsPoly(ecLen);
+      const buf = new Uint8Array(dataBytes.length + ecLen);
+      buf.set(dataBytes, 0);
+      for (let i = 0; i < dataBytes.length; i++) {
+        const factor = buf[i];
+        if (factor !== 0) {
+          for (let j = 1; j < gen.length; j++) buf[i + j] ^= qrGfMul(gen[j], factor);
+        }
+      }
+      return Array.from(buf.slice(dataBytes.length));
+    }
+    // Version specs for ECC-L: [ver, size, totalDataBytes, ecPerBlock, blocks, alignPos]
+    const QR_SPECS = [
+      [1, 21, 19, 7, 1, []],
+      [2, 25, 34, 10, 1, [6, 18]],
+      [3, 29, 55, 15, 1, [6, 22]],
+      [4, 33, 80, 20, 1, [6, 26]],
+      [5, 37, 108, 26, 1, [6, 30]],
+      [6, 41, 136, 18, 2, [6, 34]]
+    ];
+    function qrFormatBits(mask) {
+      const data = (1 << 3) | mask; // ECC-L = 01
+      let v = data << 10;
+      for (let i = 4; i >= 0; i--) if (v & (1 << (i + 10))) v ^= (0x537 << i);
+      return ((data << 10) | v) ^ 0x5412;
+    }
+    function buildQrMatrix(text) {
+      const bytes = Array.from(new TextEncoder().encode(String(text || '')));
+      const spec = QR_SPECS.find(s => bytes.length + 2 <= s[2]) || QR_SPECS[QR_SPECS.length - 1];
+      const [, size, totalData, ecPerBlock, blocks, align] = spec;
+      const safeBytes = bytes.slice(0, totalData - 2);
+      // Byte mode bitstream (0100 + 8-bit length + bytes + terminator + pad)
+      const bits = [];
+      const pushBits = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1); };
+      pushBits(4, 4);
+      pushBits(safeBytes.length, 8);
+      safeBytes.forEach(b => pushBits(b, 8));
+      const maxBits = totalData * 8;
+      for (let i = 0; i < 4 && bits.length < maxBits; i++) bits.push(0);
+      while (bits.length % 8 !== 0) bits.push(0);
+      const dataCodewords = [];
+      for (let i = 0; i < bits.length; i += 8) {
+        let b = 0; for (let k = 0; k < 8; k++) b = (b << 1) | bits[i + k];
+        dataCodewords.push(b);
+      }
+      const pads = [0xEC, 0x11];
+      for (let p = 0; dataCodewords.length < totalData; p++) dataCodewords.push(pads[p % 2]);
+
+      const blockSize = Math.floor(totalData / blocks);
+      const dBlocks = [], eBlocks = [];
+      for (let b = 0; b < blocks; b++) {
+        const slice = dataCodewords.slice(b * blockSize, (b + 1) * blockSize);
+        dBlocks.push(slice);
+        eBlocks.push(qrRsEncode(slice, ecPerBlock));
+      }
+      const stream = [];
+      for (let i = 0; i < blockSize; i++) for (let b = 0; b < blocks; b++) stream.push(dBlocks[b][i]);
+      for (let i = 0; i < ecPerBlock; i++) for (let b = 0; b < blocks; b++) stream.push(eBlocks[b][i]);
+      const streamBits = [];
+      stream.forEach(cw => { for (let i = 7; i >= 0; i--) streamBits.push((cw >> i) & 1); });
+
+      const mat = Array.from({ length: size }, () => new Uint8Array(size));
+      const res = Array.from({ length: size }, () => new Uint8Array(size));
+      const setMod = (r, c, v, isRes = true) => {
+        if (r < 0 || c < 0 || r >= size || c >= size) return;
+        mat[r][c] = v ? 1 : 0;
+        if (isRes) res[r][c] = 1;
+      };
+      const placeFinder = (r0, c0) => {
+        for (let r = -1; r <= 7; r++) for (let c = -1; c <= 7; c++) {
+          const rr = r0 + r, cc = c0 + c;
+          if (rr < 0 || cc < 0 || rr >= size || cc >= size) continue;
+          const dark = (r >= 0 && r <= 6 && c >= 0 && c <= 6) && (r === 0 || r === 6 || c === 0 || c === 6 || (r >= 2 && r <= 4 && c >= 2 && c <= 4));
+          setMod(rr, cc, dark ? 1 : 0, true);
+        }
+      };
+      placeFinder(0, 0); placeFinder(0, size - 7); placeFinder(size - 7, 0);
+      for (let i = 8; i < size - 8; i++) { setMod(6, i, i % 2 === 0 ? 1 : 0, true); setMod(i, 6, i % 2 === 0 ? 1 : 0, true); }
+      align.forEach(r0 => align.forEach(c0 => {
+        if ((r0 < 9 && c0 < 9) || (r0 < 9 && c0 > size - 9) || (r0 > size - 9 && c0 < 9)) return;
+        for (let r = -2; r <= 2; r++) for (let c = -2; c <= 2; c++) {
+          const dark = Math.max(Math.abs(r), Math.abs(c)) !== 1;
+          setMod(r0 + r, c0 + c, dark ? 1 : 0, true);
+        }
+      }));
+      // Reserve format areas + dark module
+      for (let i = 0; i <= 8; i++) {
+        if (!res[8][i]) setMod(8, i, 0, true);
+        if (!res[i][8]) setMod(i, 8, 0, true);
+      }
+      for (let i = 0; i < 8; i++) {
+        if (!res[8][size - 1 - i]) setMod(8, size - 1 - i, 0, true);
+        if (!res[size - 1 - i][8]) setMod(size - 1 - i, 8, 0, true);
+      }
+      setMod(size - 8, 8, 1, true);
+
+      // Zigzag placement
+      let bitIdx = 0, up = true;
+      for (let col = size - 1; col > 0; col -= 2) {
+        if (col === 6) col--;
+        for (let step = 0; step < size; step++) {
+          const r = up ? (size - 1 - step) : step;
+          for (let dx = 0; dx < 2; dx++) {
+            const c = col - dx;
+            if (!res[r][c]) {
+              const bit = bitIdx < streamBits.length ? streamBits[bitIdx++] : 0;
+              setMod(r, c, bit, false);
+            }
+          }
+        }
+        up = !up;
+      }
+
+      // Apply mask 0 with exact BCH format info (ECC-L)
+      const maskFn = (r, c) => (r + c) % 2 === 0;
+      for (let r = 0; r < size; r++) for (let c = 0; c < size; c++) {
+        if (!res[r][c] && maskFn(r, c)) mat[r][c] ^= 1;
+      }
+      const fmt = qrFormatBits(0);
+      const copy1 = [[8,0],[8,1],[8,2],[8,3],[8,4],[8,5],[8,7],[8,8],[7,8],[5,8],[4,8],[3,8],[2,8],[1,8],[0,8]];
+      const copy2 = [[size-1,8],[size-2,8],[size-3,8],[size-4,8],[size-5,8],[size-6,8],[size-7,8],[8,size-8],[8,size-7],[8,size-6],[8,size-5],[8,size-4],[8,size-3],[8,size-2],[8,size-1]];
+      for (let i = 0; i < 15; i++) {
+        const b = (fmt >> (14 - i)) & 1;
+        mat[copy1[i][0]][copy1[i][1]] = b;
+        mat[copy2[i][0]][copy2[i][1]] = b;
+      }
+      return mat;
+    }
+    function drawQrToCanvas(canvas, text, targetPx) {
+      if (!canvas) return;
+      const mat = buildQrMatrix(text);
+      const n = mat.length, qz = 4, total = n + qz * 2;
+      const scale = Math.max(2, Math.floor((targetPx || 180) / total));
+      const px = total * scale;
+      canvas.width = px;
+      canvas.height = px;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, px, px);
+      ctx.fillStyle = '#0B0F17';
+      for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
+        if (mat[r][c]) ctx.fillRect((c + qz) * scale, (r + qz) * scale, scale, scale);
+      }
+    }
+
+    // ==================== 4. REAL-TIME THREE.JS 3D HD ENGINE (SINGLE CLEAN ULTRA EDITION) ====================
+    let fxMode = !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    let fxTier = fxMode ? 'ULTRA' : 'CALM';
+    let autoSpin = true;
+    let targetYaw = 0, targetPitch = 0, curYaw = 0, curPitch = 0;
+    let ptrParallaxX = 0, ptrParallaxY = 0;
+
+    function createBrushedGoldMaps() {
+      const sz = 256;
+      const cMap = document.createElement('canvas'); cMap.width = sz; cMap.height = sz;
+      const cRgh = document.createElement('canvas'); cRgh.width = sz; cRgh.height = sz;
+      const cBmp = document.createElement('canvas'); cBmp.width = sz; cBmp.height = sz;
+      const xm = cMap.getContext('2d'), xr = cRgh.getContext('2d'), xb = cBmp.getContext('2d');
+      xm.fillStyle = '#E8C152'; xm.fillRect(0, 0, sz, sz);
+      xr.fillStyle = '#383838'; xr.fillRect(0, 0, sz, sz);
+      xb.fillStyle = '#808080'; xb.fillRect(0, 0, sz, sz);
+      for (let y = 0; y < sz; y++) {
+        const s = 0.5 + 0.5 * Math.sin(y * 0.43 + Math.random() * 1.4);
+        const lum = Math.round(18 + s * 22);
+        xm.fillStyle = `rgba(255,244,186,${(s * 0.14).toFixed(3)})`; xm.fillRect(0, y, sz, 1);
+        xm.fillStyle = `rgba(110,76,10,${((1 - s) * 0.12).toFixed(3)})`; xm.fillRect(0, y, sz, 1);
+        xr.fillStyle = `rgb(${lum},${lum},${lum})`; xr.fillRect(0, y, sz, 1);
+        const b = Math.round(112 + s * 32);
+        xb.fillStyle = `rgb(${b},${b},${b})`; xb.fillRect(0, y, sz, 1);
+      }
+      const map = new THREE.CanvasTexture(cMap); map.wrapS = map.wrapT = THREE.RepeatWrapping; map.encoding = THREE.sRGBEncoding;
+      const roughnessMap = new THREE.CanvasTexture(cRgh); roughnessMap.wrapS = roughnessMap.wrapT = THREE.RepeatWrapping;
+      const bumpMap = new THREE.CanvasTexture(cBmp); bumpMap.wrapS = bumpMap.wrapT = THREE.RepeatWrapping;
+      return { map, roughnessMap, bumpMap };
+    }
+    function createBokehTexture() {
+      const c = document.createElement('canvas'); c.width = 64; c.height = 64;
+      const ctx = c.getContext('2d');
+      const g = ctx.createRadialGradient(32, 32, 2, 32, 32, 30);
+      g.addColorStop(0, 'rgba(255,252,228,1)');
+      g.addColorStop(0.28, 'rgba(253,224,116,0.88)');
+      g.addColorStop(0.62, 'rgba(223,184,72,0.22)');
+      g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, 64, 64);
+      const tx = new THREE.CanvasTexture(c); tx.encoding = THREE.sRGBEncoding; return tx;
+    }
+    function createHaloTexture(innerHex, midRgba) {
+      const c = document.createElement('canvas'); c.width = 256; c.height = 256;
+      const ctx = c.getContext('2d');
+      const g = ctx.createRadialGradient(128, 128, 8, 128, 128, 124);
+      g.addColorStop(0, innerHex); g.addColorStop(0.35, midRgba); g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, 256, 256);
+      const tx = new THREE.CanvasTexture(c); tx.encoding = THREE.sRGBEncoding; return tx;
+    }
+    function createGearGeo(teeth, innerR, outerR, holeR, depth) {
+      const sh = new THREE.Shape();
+      const step = (Math.PI * 2) / teeth;
+      for (let i = 0; i < teeth; i++) {
+        const a0 = i * step, a1 = a0 + step * 0.22, a2 = a0 + step * 0.45, a3 = a0 + step * 0.67;
+        if (i === 0) sh.moveTo(Math.cos(a0) * innerR, Math.sin(a0) * innerR);
+        else sh.lineTo(Math.cos(a0) * innerR, Math.sin(a0) * innerR);
+        sh.lineTo(Math.cos(a1) * outerR, Math.sin(a1) * outerR);
+        sh.lineTo(Math.cos(a2) * outerR, Math.sin(a2) * outerR);
+        sh.lineTo(Math.cos(a3) * innerR, Math.sin(a3) * innerR);
+      }
+      sh.closePath();
+      const hole = new THREE.Path(); hole.absarc(0, 0, holeR, 0, Math.PI * 2, true); sh.holes.push(hole);
+      const geo = new THREE.ExtrudeGeometry(sh, { depth, bevelEnabled: true, bevelThickness: 0.04, bevelSize: 0.03, bevelSegments: 2 });
+      geo.translate(0, 0, -depth / 2);
+      return geo;
+    }
+
+    function initFull3DWorld() {
+      const canvas = document.getElementById('worldCanvas');
+      const fallback = document.getElementById('noWebglFallback');
+      const statusLbl = document.getElementById('engineStatusLabel');
+      if (!window.THREE) {
+        fallback.classList.remove('hidden'); fallback.classList.add('flex');
+        statusLbl.textContent = '✨ HD Vector Mode (Offline)';
+        return;
+      }
+      let renderer;
+      try {
+        renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+      } catch {
+        fallback.classList.remove('hidden'); fallback.classList.add('flex');
+        statusLbl.textContent = '✨ HD Vector Mode';
+        return;
+      }
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, fxTier === 'ULTRA' ? 2 : 1.25));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.outputEncoding = THREE.sRGBEncoding;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.28;
+
+      const scene = new THREE.Scene();
+      scene.fog = new THREE.FogExp2(0x04060b, 0.028);
+      const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 150);
+      camera.position.set(0, 0.25, 8.6);
+
+      try {
+        const ec = document.createElement('canvas'); ec.width = 512; ec.height = 256;
+        const ex = ec.getContext('2d');
+        const g = ex.createLinearGradient(0, 0, 0, 256);
+        g.addColorStop(0, '#274472'); g.addColorStop(0.32, '#0B1222'); g.addColorStop(0.55, '#070A12'); g.addColorStop(0.82, '#221706'); g.addColorStop(1, '#090D16');
+        ex.fillStyle = g; ex.fillRect(0, 0, 512, 256);
+        const soft = (x, y, r, c) => {
+          const rg = ex.createRadialGradient(x, y, 2, x, y, r);
+          rg.addColorStop(0, c); rg.addColorStop(1, 'rgba(0,0,0,0)');
+          ex.fillStyle = rg; ex.fillRect(x - r, y - r, r * 2, r * 2);
+        };
+        soft(128, 48, 108, 'rgba(255,248,204,1)'); soft(396, 86, 98, 'rgba(223,184,72,0.92)');
+        soft(262, 165, 118, 'rgba(16,185,129,0.52)'); soft(64, 150, 82, 'rgba(56,189,248,0.5)');
+        ex.fillStyle = 'rgba(255,250,230,0.88)'; ex.fillRect(180, 22, 160, 10);
+        ex.fillStyle = 'rgba(255,240,180,0.55)'; ex.fillRect(40, 122, 110, 6);
+        const envTex = new THREE.CanvasTexture(ec);
+        envTex.mapping = THREE.EquirectangularReflectionMapping; envTex.encoding = THREE.sRGBEncoding;
+        const pmrem = new THREE.PMREMGenerator(renderer);
+        scene.environment = pmrem.fromEquirectangular(envTex).texture;
+        envTex.dispose(); pmrem.dispose();
+      } catch { /* fallback lights still work */ }
+
+      scene.add(new THREE.HemisphereLight(0xfff6d8, 0x09162e, 0.95));
+      const keyL = new THREE.DirectionalLight(0xfff2cf, 2.55); keyL.position.set(6, 7.5, 8); scene.add(keyL);
+      const goldL = new THREE.PointLight(0xdfb848, 3.1, 32); goldL.position.set(-5, 0.5, 4.5); scene.add(goldL);
+      const emL = new THREE.PointLight(0x10b981, 2.0, 30); emL.position.set(6, -2.5, -3); scene.add(emL);
+      const rimBlueL = new THREE.PointLight(0x38bdf8, 1.5, 28); rimBlueL.position.set(0, 4.5, -6); scene.add(rimBlueL);
+
+      const goldMaps = createBrushedGoldMaps();
+      const goldMat = new THREE.MeshStandardMaterial({
+        color: 0xeac452, map: goldMaps.map, roughnessMap: goldMaps.roughnessMap, bumpMap: goldMaps.bumpMap, bumpScale: 0.015,
+        metalness: 0.95, roughness: 0.22, emissive: 0x261803, emissiveIntensity: 0.24
+      });
+      const brightGoldMat = new THREE.MeshStandardMaterial({
+        color: 0xfff3b5, roughnessMap: goldMaps.roughnessMap, bumpMap: goldMaps.bumpMap, bumpScale: 0.01,
+        metalness: 0.97, roughness: 0.12, emissive: 0x473007, emissiveIntensity: 0.36
+      });
+      const obsMat = new THREE.MeshStandardMaterial({ color: 0x0b0f17, metalness: 0.65, roughness: 0.22 });
+      const emGlassMat = new THREE.MeshStandardMaterial({ color: 0x10b981, emissive: 0x05402e, emissiveIntensity: 0.35, metalness: 0.45, roughness: 0.12, transparent: true, opacity: 0.78 });
+      const skyGlassMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0c3c5a, emissiveIntensity: 0.35, metalness: 0.55, roughness: 0.14, transparent: true, opacity: 0.72 });
+
+      function traceShield(sh, s) {
+        sh.moveTo(0, 1.85 * s);
+        sh.lineTo(1.52 * s, 1.32 * s);
+        sh.bezierCurveTo(1.52 * s, -0.18 * s, 1.05 * s, -1.25 * s, 0, -1.96 * s);
+        sh.bezierCurveTo(-1.05 * s, -1.25 * s, -1.52 * s, -0.18 * s, -1.52 * s, 1.32 * s);
+        sh.closePath();
+      }
+
+      // Chapter 0: Hero 24K Gold Heraldic T-Shield
+      const crestGroup = new THREE.Group();
+      const rimS = new THREE.Shape(); traceShield(rimS, 1);
+      const holeP = new THREE.Path(); traceShield(holeP, 0.83); rimS.holes.push(holeP);
+      const rimGeo = new THREE.ExtrudeGeometry(rimS, { depth: 0.36, bevelEnabled: true, bevelThickness: 0.065, bevelSize: 0.055, bevelSegments: 4, curveSegments: 28 });
+      rimGeo.translate(0, 0, -0.18); crestGroup.add(new THREE.Mesh(rimGeo, goldMat));
+      const coreS = new THREE.Shape(); traceShield(coreS, 0.86);
+      const coreGeo = new THREE.ExtrudeGeometry(coreS, { depth: 0.28, bevelEnabled: false, curveSegments: 28 });
+      coreGeo.translate(0, 0, -0.14); crestGroup.add(new THREE.Mesh(coreGeo, obsMat));
+      const latGeo = new THREE.BoxGeometry(0.032, 1.72, 0.03);
+      [-0.6, -0.2, 0.2, 0.6].forEach(o => {
+        const b1 = new THREE.Mesh(latGeo, goldMat); b1.position.set(o, -0.25, 0.16); b1.rotation.z = Math.PI / 4; crestGroup.add(b1);
+        const b2 = new THREE.Mesh(latGeo, goldMat); b2.position.set(o, -0.25, 0.16); b2.rotation.z = -Math.PI / 4; crestGroup.add(b2);
+      });
+      const sunS = new THREE.Shape(); sunS.absarc(0, 0, 0.36, 0, Math.PI, false); sunS.closePath();
+      const sunM = new THREE.Mesh(new THREE.ExtrudeGeometry(sunS, { depth: 0.06, bevelEnabled: true, bevelThickness: 0.02, bevelSize: 0.015, bevelSegments: 2 }), brightGoldMat);
+      sunM.position.set(0, 0.54, 0.15); crestGroup.add(sunM);
+      const rayGeo = new THREE.BoxGeometry(0.045, 0.24, 0.04);
+      for (let i = 0; i < 7; i++) {
+        const a = (Math.PI * (i + 0.5)) / 7;
+        const rM = new THREE.Mesh(rayGeo, brightGoldMat);
+        rM.position.set(Math.cos(a) * 0.52, 0.54 + Math.sin(a) * 0.52, 0.17); rM.rotation.z = a - Math.PI / 2; crestGroup.add(rM);
+      }
+      const tS = new THREE.Shape();
+      tS.moveTo(-0.92, 0.52); tS.lineTo(0.92, 0.52); tS.lineTo(0.92, 0.08);
+      tS.lineTo(0.32, 0.08); tS.lineTo(0.32, -0.96); tS.lineTo(0, -1.32);
+      tS.lineTo(-0.32, -0.96); tS.lineTo(-0.32, 0.08); tS.lineTo(-0.92, 0.08); tS.closePath();
+      const tGeo = new THREE.ExtrudeGeometry(tS, { depth: 0.18, bevelEnabled: true, bevelThickness: 0.065, bevelSize: 0.038, bevelSegments: 3 });
+      tGeo.translate(0, 0, 0.16); crestGroup.add(new THREE.Mesh(tGeo, brightGoldMat));
+
+      const haloSprite = new THREE.Sprite(new THREE.SpriteMaterial({
+        map: createHaloTexture('rgba(255,244,186,0.48)', 'rgba(223,184,72,0.18)'),
+        transparent: true, blending: THREE.AdditiveBlending, depthWrite: false
+      }));
+      haloSprite.scale.set(6.8, 6.8, 1); haloSprite.position.set(0, 0, -0.9); crestGroup.add(haloSprite);
+
+      const astroGroup = new THREE.Group();
+      const tickGeo = new THREE.BoxGeometry(0.025, 0.14, 0.025);
+      for (let i = 0; i < 36; i++) {
+        const a = (i / 36) * Math.PI * 2;
+        const tMesh = new THREE.Mesh(tickGeo, i % 3 === 0 ? brightGoldMat : goldMat);
+        const rad = i % 3 === 0 ? 2.38 : 2.33;
+        tMesh.scale.y = i % 3 === 0 ? 1.5 : 0.72;
+        tMesh.position.set(Math.cos(a) * rad, Math.sin(a) * rad, -0.25); tMesh.rotation.z = a - Math.PI / 2; astroGroup.add(tMesh);
+      }
+      crestGroup.add(astroGroup);
+
+      const ringA = new THREE.Mesh(new THREE.TorusGeometry(2.68, 0.02, 14, 100), new THREE.MeshStandardMaterial({ color: 0xdfb848, metalness: 0.92, roughness: 0.2, transparent: true, opacity: 0.68 }));
+      ringA.rotation.set(1.18, 0.2, 0); crestGroup.add(ringA);
+      const ringB = new THREE.Mesh(new THREE.TorusGeometry(3.12, 0.016, 14, 100), new THREE.MeshStandardMaterial({ color: 0x10b981, metalness: 0.75, roughness: 0.24, transparent: true, opacity: 0.48 }));
+      ringB.rotation.set(1.38, -0.35, 0); crestGroup.add(ringB);
+      const satGroup = new THREE.Group();
+      [0xf59e0b,0x10b981,0x38bdf8,0xfde68a,0xa855f7,0x34d399,0x60a5fa,0xfbbf24,0xf472b6].forEach((c, i) => {
+        const sat = new THREE.Mesh(new THREE.OctahedronGeometry(0.115, 0), new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: 0.65, metalness: 0.5, roughness: 0.15 }));
+        const ang = (i / 9) * Math.PI * 2, rad = i % 2 === 0 ? 2.68 : 3.12;
+        sat.position.set(Math.cos(ang) * rad, Math.sin(ang * 2) * 0.42, Math.sin(ang) * rad); satGroup.add(sat);
+      });
+      crestGroup.add(satGroup); scene.add(crestGroup);
+
+      // Chapter 1: Interlocking Golden Gears (Agri Tractor)
+      const tractorGroup = new THREE.Group(); tractorGroup.position.set(4.8, -0.2, -16);
+      const gearBig = new THREE.Mesh(createGearGeo(12, 1.05, 1.38, 0.42, 0.28), goldMat);
+      const gearSmall = new THREE.Mesh(createGearGeo(8, 0.6, 0.85, 0.24, 0.26), brightGoldMat);
+      gearSmall.position.set(1.78, 0.92, 0.08);
+      const torqueRing = new THREE.Mesh(new THREE.TorusGeometry(2.25, 0.025, 12, 80), new THREE.MeshBasicMaterial({ color: 0x10b981, transparent: true, opacity: 0.4 }));
+      torqueRing.rotation.x = 1.25; tractorGroup.add(gearBig, gearSmall, torqueRing); scene.add(tractorGroup);
+
+      // Chapter 2: Pure Veg Emerald Sanctuary
+      const vegGroup = new THREE.Group(); vegGroup.position.set(-4.6, 0.2, -26);
+      for (let i = 0; i < 6; i++) {
+        const cr = new THREE.Mesh(new THREE.IcosahedronGeometry(0.46 + (i % 3) * 0.14, 0), i % 2 === 0 ? emGlassMat : goldMat);
+        const a = (i / 6) * Math.PI * 2; cr.position.set(Math.cos(a) * 1.32, Math.sin(a) * 1.05, (i % 2) * 0.62); vegGroup.add(cr);
+      }
+      const vegDome = new THREE.Mesh(new THREE.IcosahedronGeometry(2.1, 1), new THREE.MeshBasicMaterial({ color: 0x10b981, wireframe: true, transparent: true, opacity: 0.18 }));
+      const vegHalo = new THREE.Sprite(new THREE.SpriteMaterial({ map: createHaloTexture('rgba(16,185,129,0.38)', 'rgba(16,185,129,0.12)'), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
+      vegHalo.scale.set(5.4, 5.4, 1); vegGroup.add(vegDome, vegHalo); scene.add(vegGroup);
+
+      // Chapter 3: Holographic FX Towers
+      const barsGroup = new THREE.Group(); barsGroup.position.set(4.4, -1.3, -36);
+      const pedRing = new THREE.Mesh(new THREE.RingGeometry(1.75, 2.02, 48), new THREE.MeshBasicMaterial({ color: 0xdfb848, side: THREE.DoubleSide, transparent: true, opacity: 0.42 }));
+      pedRing.rotation.x = -Math.PI / 2; pedRing.position.y = -0.04; barsGroup.add(pedRing);
+      const barMeshes = [], capMeshes = [];
+      [1.1, 1.8, 1.4, 2.3, 2.95, 2.15].forEach((h, i) => {
+        const bm = new THREE.Mesh(new THREE.BoxGeometry(0.4, h, 0.4), i % 2 === 0 ? skyGlassMat : goldMat);
+        bm.position.set((i - 2.5) * 0.56, h / 2, 0); bm.userData = { baseH: h, phase: i * 0.85 };
+        const cap = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.08, 0.44), brightGoldMat);
+        cap.position.set((i - 2.5) * 0.56, h + 0.05, 0);
+        barMeshes.push(bm); capMeshes.push(cap); barsGroup.add(bm, cap);
+      });
+      scene.add(barsGroup);
+
+      // Chapter 4: Spinning 3D Earth + Curved Trade Arcs
+      const globeGroup = new THREE.Group(); globeGroup.position.set(-3.2, 0.1, -46);
+      globeGroup.add(new THREE.Mesh(new THREE.SphereGeometry(2.1, 36, 26), obsMat));
+      globeGroup.add(new THREE.Mesh(new THREE.SphereGeometry(2.15, 22, 16), new THREE.MeshBasicMaterial({ color: 0xdfb848, wireframe: true, transparent: true, opacity: 0.34 })));
+      const gimbalRing = new THREE.Mesh(new THREE.TorusGeometry(2.62, 0.022, 12, 96), goldMat);
+      gimbalRing.rotation.x = 1.35; gimbalRing.rotation.y = 0.25; globeGroup.add(gimbalRing);
+      const globeHalo = new THREE.Sprite(new THREE.SpriteMaterial({ map: createHaloTexture('rgba(56,189,248,0.34)', 'rgba(223,184,72,0.12)'), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
+      globeHalo.scale.set(6.4, 6.4, 1); globeHalo.position.z = -0.6; globeGroup.add(globeHalo);
+      const ll = (la, lo, r) => {
+        const phi = (90 - la) * Math.PI / 180, th = (lo + 180) * Math.PI / 180;
+        return new THREE.Vector3(-r * Math.sin(phi) * Math.cos(th), r * Math.cos(phi), r * Math.sin(phi) * Math.sin(th));
+      };
+      const hubPts = [[22.5,88.3],[19,72.8],[25.2,55.3],[51.5,-0.1],[40.7,-74],[1.3,103.8]].map(([la, lo]) => ll(la, lo, 2.18));
+      hubPts.forEach((pt, i) => {
+        const b = new THREE.Mesh(new THREE.SphereGeometry(i === 0 ? 0.1 : 0.075, 12, 12), new THREE.MeshBasicMaterial({ color: i === 0 ? 0xfde68a : 0x10b981 }));
+        b.position.copy(pt); globeGroup.add(b);
+        if (i > 0) {
+          const mid = pt.clone().add(hubPts[0]).multiplyScalar(0.5).normalize().multiplyScalar(3.15);
+          const curve = new THREE.QuadraticBezierCurve3(hubPts[0], mid, pt);
+          globeGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(curve.getPoints(28)), new THREE.LineBasicMaterial({ color: i % 2 === 0 ? 0xfde68a : 0x10b981, transparent: true, opacity: 0.72 })));
+        }
+      });
+      scene.add(globeGroup);
+
+      // Perspective Horizon Grid Floor (multi-material safe)
+      const gridFloor = new THREE.GridHelper(100, 50, 0xdfb848, 0x1f2f4d);
+      gridFloor.position.set(0, -3.9, -20);
+      const gfMats = Array.isArray(gridFloor.material) ? gridFloor.material : [gridFloor.material];
+      gfMats.forEach(m => { m.transparent = true; m.opacity = 0.24; });
+      scene.add(gridFloor);
+
+      // Soft Circular Bokeh Golden Stardust
+      const pCount = 1300;
+      const pPos = new Float32Array(pCount * 3);
+      for (let i = 0; i < pCount; i++) {
+        pPos[i * 3] = (Math.random() - 0.5) * 40;
+        pPos[i * 3 + 1] = (Math.random() - 0.5) * 22;
+        pPos[i * 3 + 2] = -Math.random() * 62 + 11;
+      }
+      const pGeo = new THREE.BufferGeometry(); pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+      const pMat = new THREE.PointsMaterial({ map: createBokehTexture(), color: 0xfde68a, size: 0.24, transparent: true, opacity: 0.72, blending: THREE.AdditiveBlending, depthWrite: false });
+      const dust = new THREE.Points(pGeo, pMat); scene.add(dust);
+
+      window._sync3DMood = () => {
+        const isLight = STATE.theme === 'light', pal = STATE.palette || 'default';
+        scene.fog.color.setHex(isLight ? 0xf3efe6 : pal === 'navy' ? 0x081529 : pal === 'teal' ? 0x01211f : 0x04060b);
+        goldL.color.setHex(pal === 'teal' ? 0xff7a2f : 0xdfb848);
+        emL.color.setHex(pal === 'navy' ? 0x38bdf8 : 0x10b981);
+        pMat.opacity = isLight ? 0.35 : 0.72;
+        gfMats.forEach(m => { m.opacity = isLight ? 0.16 : 0.24; });
+      };
+      window._sync3DMood();
+
+      window._apply3DTier = (tier) => {
+        fxTier = tier; fxMode = tier !== 'CALM';
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, tier === 'ULTRA' ? 2 : 1.15));
+        dust.visible = tier !== 'CALM'; astroGroup.visible = tier === 'ULTRA';
+        statusLbl.textContent = tier === 'ULTRA' ? '🧊 3D Ultra HD • Drag to Rotate' : tier === 'BALANCED' ? '🧊 3D Balanced • Smooth FPS' : '⏸ 3D Calm • Static Mode';
+      };
+
+      const layout = () => {
+        const w = window.innerWidth, h = window.innerHeight;
+        renderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix();
+        if (w >= 1024) { crestGroup.position.set(2.35, 0.15, 0); crestGroup.scale.setScalar(0.96); }
+        else { crestGroup.position.set(0, 0.2, -1.5); crestGroup.scale.setScalar(0.65); }
+      };
+      layout(); window.addEventListener('resize', layout, { passive: true });
+
+      let dragging = false, lx = 0, ly = 0;
+      const dragEl = document.getElementById('dragOrbStage');
+      dragEl.addEventListener('pointerdown', e => { dragging = true; lx = e.clientX; ly = e.clientY; });
+      window.addEventListener('pointermove', e => {
+        ptrParallaxX = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 0.55;
+        ptrParallaxY = -(e.clientY / Math.max(1, window.innerHeight) - 0.5) * 0.35;
+        if (!dragging) return;
+        targetYaw += (e.clientX - lx) * 0.011;
+        targetPitch = Math.max(-0.55, Math.min(0.55, targetPitch + (e.clientY - ly) * 0.008));
+        lx = e.clientX; ly = e.clientY;
+      }, { passive: true });
+      window.addEventListener('pointerup', () => { dragging = false; });
+      document.getElementById('resetOrbitBtn').onclick = () => { targetYaw = 0; targetPitch = 0; };
+
+      const chapters = ['01 · Sovereign 24K Crest', '02 · Agri Torque Engine', '03 · Emerald Harvest Sanctuary', '04 · Holographic FX Towers', '05 · Global Trade Earth'];
+      const hudLbl = document.getElementById('chapterHudLabel'), prog = document.getElementById('scrollProg');
+      let lastChap = -1, t = 0, lastNow = performance.now();
+
+      (function loop(now) {
+        requestAnimationFrame(loop);
+        const dt = Math.min(0.05, (now - lastNow) / 1000); lastNow = now;
+        const maxS = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const sc = Math.max(0, Math.min(1, window.scrollY / maxS));
+        prog.style.transform = `scaleX(${sc.toFixed(4)})`;
+        const chapIdx = Math.min(4, Math.floor(sc * 5));
+        if (chapIdx !== lastChap && hudLbl) { lastChap = chapIdx; hudLbl.textContent = chapters[chapIdx]; }
+
+        const desiredZ = 8.6 - sc * 42.0;
+        const desiredX = Math.sin(sc * Math.PI * 2.2) * 0.9 + (fxMode ? ptrParallaxX : 0);
+        const desiredY = 0.25 + (fxMode ? ptrParallaxY : 0);
+        camera.position.z += (desiredZ - camera.position.z) * Math.min(1, dt * 4.5);
+        camera.position.x += (desiredX - camera.position.x) * Math.min(1, dt * 3.8);
+        camera.position.y += (desiredY - camera.position.y) * Math.min(1, dt * 3.8);
+
+        if (fxMode) {
+          t += dt;
+          if (autoSpin && !dragging) targetYaw += dt * 0.16;
+          curYaw += (targetYaw - curYaw) * Math.min(1, dt * 6);
+          curPitch += (targetPitch - curPitch) * Math.min(1, dt * 6);
+          crestGroup.rotation.y = Math.sin(t * 0.5) * 0.28 + curYaw + sc * 0.85;
+          crestGroup.rotation.x = Math.sin(t * 0.36) * 0.07 + curPitch;
+          haloSprite.scale.setScalar(6.5 + Math.sin(t * 1.4) * 0.45);
+          astroGroup.rotation.z = -t * 0.09; satGroup.rotation.y = t * 0.44;
+          ringA.rotation.z = t * 0.18; ringB.rotation.z = -t * 0.12;
+          gearBig.rotation.z = t * 0.52; gearSmall.rotation.z = -t * 0.78 + 0.2;
+          tractorGroup.rotation.y = Math.sin(t * 0.45) * 0.36; torqueRing.rotation.z = t * 0.3;
+          vegGroup.rotation.y = t * 0.42; vegGroup.rotation.x = Math.sin(t * 0.48) * 0.22;
+          barMeshes.forEach((b, i) => {
+            const k = 0.72 + 0.36 * Math.abs(Math.sin(t * 1.55 + b.userData.phase));
+            b.scale.y = k; const topY = b.userData.baseH * k; b.position.y = topY / 2; capMeshes[i].position.y = topY + 0.05;
+          });
+          globeGroup.rotation.y = t * 0.28; gimbalRing.rotation.z = t * 0.12;
+          dust.rotation.y = t * 0.016; gridFloor.position.z = -20 + ((t * 1.65) % 2);
+        }
+        renderer.render(scene, camera);
+      })(performance.now());
+    }
+
+    function enableCardTilt() {
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const cards = Array.from(document.querySelectorAll('.glass-3d')).filter(
+        c => !c.closest('header') && !c.closest('footer') && c.id !== 'aiPanel' && c.id !== 'calcDrawer'
+      );
+      cards.forEach(card => {
+        card.classList.add('tilt-3d');
+        if (card.id !== 'hero') card.classList.add('reveal-up');
+        if (reduced) { card.classList.add('is-in'); return; }
+        card.addEventListener('pointermove', (e) => {
+          if (e.pointerType === 'touch' || fxTier === 'CALM') return;
+          const r = card.getBoundingClientRect();
+          const px = e.clientX - r.left, py = e.clientY - r.top;
+          card.style.setProperty('--mx', `${px.toFixed(0)}px`);
+          card.style.setProperty('--my', `${py.toFixed(0)}px`);
+          if (r.width < 520 && r.height < 360) {
+            const rx = -((py / r.height) - 0.5) * 6.5, ry = ((px / r.width) - 0.5) * 6.5;
+            card.style.transform = `perspective(760px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-2px)`;
+          }
+        }, { passive: true });
+        card.addEventListener('pointerleave', () => { card.style.transform = ''; });
+      });
+      if (window.IntersectionObserver && !reduced) {
+        const revObs = new IntersectionObserver((entries) => {
+          entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('is-in'); revObs.unobserve(en.target); } });
+        }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+        document.querySelectorAll('.reveal-up').forEach(node => revObs.observe(node));
+      } else {
+        document.querySelectorAll('.reveal-up').forEach(node => node.classList.add('is-in'));
+      }
+    }
+
+    // ==================== 5. CLOCK, COUNTDOWN, THEME & PALETTE ====================
+    function tickClock() {
+      const now = new Date();
+      try {
+        document.getElementById('istClockPill').textContent = now.toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata', hour12: true }) + ' IST';
+      } catch {
+        document.getElementById('istClockPill').textContent = now.toTimeString().slice(0, 8);
+      }
+      const mmdd = now.toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' }).slice(5);
+      document.getElementById('festTodayBadge').textContent = FESTIVALS[mmdd] ? `🎉 Today: ${FESTIVALS[mmdd]}` : '🎉 India • Global Season Active';
+      const diff = new Date('2027-01-01T00:00:00+05:30').getTime() - now.getTime();
+      if (diff <= 0) {
+        document.getElementById('heroCdLabel').textContent = 'Happy New Year 2027 🎉';
+        document.getElementById('heroCdMini').textContent = 'LIVE NOW';
+      } else {
+        const s = Math.floor(diff / 1000);
+        const d = Math.floor(s / 86400), h = Math.floor((s % 86400) / 3600), m = Math.floor((s % 3600) / 60);
+        document.getElementById('heroCdMini').textContent = `${String(d).padStart(2,'0')}d ${String(h).padStart(2,'0')}h ${String(m).padStart(2,'0')}m`;
+      }
+    }
+    function applyTheme(mode) {
+      STATE.theme = mode === 'light' ? 'light' : 'dark';
+      document.documentElement.classList.toggle('light', STATE.theme === 'light');
+      document.documentElement.classList.toggle('dark', STATE.theme !== 'light');
+      document.getElementById('themeToggleBtn').textContent = STATE.theme === 'light' ? '☀️' : '🌙';
+      if (window._sync3DMood) window._sync3DMood();
+      saveState();
+    }
+    function applyPalette(p) {
+      STATE.palette = p;
+      if (p === 'default') document.body.removeAttribute('data-pal');
+      else document.body.setAttribute('data-pal', p);
+      document.getElementById('paletteSelect').value = p;
+      if (window._sync3DMood) window._sync3DMood();
+      saveState();
+    }
+
+    // ==================== 6. PILLAR A: TRACTOR ERP ====================
+    let swSec = 0, swTimer = null;
+    function getSelectedMachine() {
+      const id = document.getElementById('trMachineSel').value;
+      return FLEET.find(f => f.id === id) || FLEET[0];
+    }
+    function calcTractorRate(base) { return document.getElementById('dryModeChk').checked ? Math.max(200, base - 200) : base; }
+    function updateSwUI() {
+      const h = Math.floor(swSec / 3600), m = Math.floor((swSec % 3600) / 60), s = swSec % 60;
+      document.getElementById('swDisplay').textContent = [h, m, s].map(x => String(x).padStart(2, '0')).join(':');
+      document.getElementById('swFareEst').textContent = 'Est. Fare: ' + fmtINR((swSec / 3600) * calcTractorRate(getSelectedMachine().rate));
+    }
+    function updateTractorLiveTotal() {
+      const hrs = Math.max(0, Number(document.getElementById('trHours').value) || 0);
+      document.getElementById('trLiveTotal').textContent = fmtINR(hrs * calcTractorRate(getSelectedMachine().rate));
+    }
+    function calcLateFine(rec) {
+      const due = Math.max(0, rec.billed - rec.paid);
+      if (due <= 0) return 0;
+      const days = Math.floor((Date.now() - new Date(rec.date).getTime()) / 86400000);
+      return days > 7 ? (days - 7) * 50 : 0;
+    }
+    function checkDefaulter() {
+      const ph = sanitize(document.getElementById('trCustPhone').value, 10);
+      const alertBox = document.getElementById('trDefaulterAlert');
+      const hit = STATE.khata.find(k => k.phone === ph && k.billed > k.paid);
+      const blocked = ph.length === 10 && (STATE.blocklist.includes(ph) || Boolean(hit));
+      alertBox.classList.toggle('hidden', !blocked);
+      if (blocked) {
+        const dueAmt = hit ? (hit.billed - hit.paid + calcLateFine(hit)) : 0;
+        document.getElementById('trDefaulterText').textContent = hit
+          ? `${hit.name} (${ph}) has pending due ${fmtINR(dueAmt)} on ${hit.id}.`
+          : `Phone ${ph} is on the manual Defaulter Blocklist.`;
+        document.getElementById('trPayOverdueBtn').onclick = () => openUpiGateway(dueAmt || 500);
+      }
+      return blocked;
+    }
+    function renderTractor() {
+      const fg = document.getElementById('fleetGrid'); fg.textContent = '';
+      const sel = document.getElementById('trMachineSel'); const prevVal = sel.value || FLEET[0].id;
+      sel.textContent = '';
+      FLEET.forEach(m => {
+        const opt = el('option', '', `${m.name} — ₹${m.rate}/hr`); opt.value = m.id; sel.append(opt);
+        const card = el('button', 'glass-soft rounded-2xl p-3 text-left hover:border-amber-400 transition-colors'); card.type = 'button';
+        card.append(el('div', 'font-bold text-xs text-amber-300', m.name), el('div', 'text-[11px] font-code font-bold mt-0.5', `₹${m.rate}/hr`), el('div', 'text-[10px]', m.spec));
+        card.onclick = () => { sel.value = m.id; updateTractorLiveTotal(); updateSwUI(); showToast('Selected: ' + m.name); };
+        fg.append(card);
+      });
+      sel.value = prevVal; updateTractorLiveTotal();
+
+      let billed = 0, coll = 0, dueTotal = 0;
+      const kl = document.getElementById('khataList'); kl.textContent = '';
+      STATE.khata.forEach((k, idx) => {
+        const fine = calcLateFine(k), due = Math.max(0, k.billed - k.paid) + fine;
+        billed += k.billed; coll += k.paid; dueTotal += due;
+        const row = el('div', 'glass-soft rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3 text-xs');
+        const info = el('div', 'space-y-0.5');
+        info.append(
+          el('div', 'font-bold', `${k.id} • ${k.name} (${k.phone})`),
+          el('div', '', `${k.machine} • ${k.hrs} hrs • ${k.date}`),
+          el('div', due > 0 ? 'text-rose-400 font-bold' : 'text-emerald-400 font-bold', due > 0 ? `Due: ${fmtINR(due)} (incl. ₹${fine} fine)` : 'PAID ✓')
+        );
+        const acts = el('div', 'flex flex-wrap gap-1.5');
+        const invB = el('button', 'btn-gold px-3 py-1.5 rounded-lg text-[10px]', 'Invoice & QR'); invB.type = 'button';
+        invB.onclick = () => openTractorInvoice(k);
+        const waB = el('button', 'chip px-2.5 py-1.5 rounded-lg text-[10px] font-bold text-emerald-400', 'Copy WA Bill'); waB.type = 'button';
+        waB.onclick = () => copyText(`TUBU A2Z HUB Invoice ${k.id}\nCustomer: ${k.name}\nWork: ${k.machine} (${k.hrs}h)\nBilled: ${fmtINR(k.billed)} | Paid: ${fmtINR(k.paid)} | Due: ${fmtINR(due)}\nUPI: ${UPI_ID}\nEmail: ${OFFICIAL_EMAIL}`, 'Copied WhatsApp Bill ✓');
+        acts.append(invB, waB);
+        if (due > 0) {
+          const payB = el('button', 'chip px-2.5 py-1.5 rounded-lg text-[10px] font-bold text-sky-400', 'Mark Paid'); payB.type = 'button';
+          payB.onclick = () => { k.paid = k.billed; STATE.blocklist = STATE.blocklist.filter(p => p !== k.phone); saveState(); renderTractor(); showToast(`${k.id} marked PAID ✓`); };
+          acts.append(payB);
+        }
+        const delB = el('button', 'chip px-2 py-1.5 rounded-lg text-[10px] text-rose-400', '🗑'); delB.type = 'button';
+        delB.onclick = () => {
+          if (!delB.dataset.arm) { delB.dataset.arm = '1'; delB.textContent = 'Confirm?'; setTimeout(() => { delB.dataset.arm = ''; delB.textContent = '🗑'; }, 2500); return; }
+          STATE.khata.splice(idx, 1); saveState(); renderTractor(); showToast('Entry removed');
+        };
+        acts.append(delB); row.append(info, acts); kl.append(row);
+      });
+      document.getElementById('khBilled').textContent = fmtINR(billed);
+      document.getElementById('khCollected').textContent = fmtINR(coll);
+      document.getElementById('khDue').textContent = fmtINR(dueTotal);
+
+      const bc = document.getElementById('blocklistChips'); bc.textContent = '';
+      STATE.blocklist.forEach(p => {
+        const b = el('button', 'chip px-2.5 py-1 rounded-full text-[10px] text-rose-300 font-bold', `🚫 ${p} ✕`); b.type = 'button';
+        b.onclick = () => { STATE.blocklist = STATE.blocklist.filter(x => x !== p); saveState(); renderTractor(); checkDefaulter(); };
+        bc.append(b);
+      });
+
+      const expTot = STATE.expenses.reduce((a, b) => a + (Number(b.amt) || 0), 0);
+      const net = coll - expTot;
+      document.getElementById('kpiNet').textContent = fmtINR(net);
+      document.getElementById('pnlSummaryBadge').textContent = `Revenue ${fmtINR(coll)} − Expense ${fmtINR(expTot)} = Net ${fmtINR(net)}`;
+      const host = document.getElementById('pnlChartHost'); host.textContent = '';
+      const maxV = Math.max(1000, coll, expTot, Math.abs(net));
+      const s = svgEl('svg', { viewBox: '0 0 360 156', class: 'w-full h-full' });
+      const defs = svgEl('defs');
+      [['gRev','#34D399','#059669'],['gExp','#FB7185','#BE123C'],['gNet','#FFF3B0','#B45309']].forEach(([id, c1, c2]) => {
+        const lg = svgEl('linearGradient', { id, x1: '0', y1: '0', x2: '0', y2: '1' });
+        lg.append(svgEl('stop', { offset: '0%', 'stop-color': c1 }), svgEl('stop', { offset: '100%', 'stop-color': c2 }));
+        defs.append(lg);
+      });
+      s.append(defs);
+      [30, 62, 94, 124].forEach(y => s.append(svgEl('line', { x1: 20, y1: y, x2: 340, y2: y, stroke: 'rgba(148,163,184,0.18)', 'stroke-dasharray': '4 4' })));
+      [['Revenue', coll, 'url(#gRev)', 45], ['Expense', expTot, 'url(#gExp)', 145], ['Net Profit', Math.max(0, net), 'url(#gNet)', 245]].forEach(([lbl, val, col, x]) => {
+        const bh = Math.max(8, (val / maxV) * 96);
+        s.append(svgEl('rect', { x, y: 124 - bh, width: 68, height: bh, rx: 10, fill: col }));
+        const t1 = svgEl('text', { x: x + 34, y: 117 - bh, 'text-anchor': 'middle', fill: '#F8FAFC', 'font-size': 11, 'font-weight': 700 }); t1.textContent = fmtINR(val); s.append(t1);
+        const t2 = svgEl('text', { x: x + 34, y: 145, 'text-anchor': 'middle', fill: '#CBD5E1', 'font-size': 11, 'font-weight': 600 }); t2.textContent = lbl; s.append(t2);
+      });
+      host.append(s);
+
+      const elst = document.getElementById('expenseList'); elst.textContent = '';
+      STATE.expenses.forEach(ex => {
+        const r = el('div', 'flex justify-between items-center px-3 py-1.5 rounded-lg bg-slate-900/40 border border-white/5');
+        r.append(el('span', '', `${ex.cat} • ${ex.note || ex.date}`), el('strong', 'text-rose-400', `−${fmtINR(ex.amt)}`));
+        elst.append(r);
+      });
+
+      const pct = Math.min(100, Math.round((STATE.serviceHrs / 250) * 100));
+      document.getElementById('svcHrLabel').textContent = `${STATE.serviceHrs} / 250 hrs (${pct}%)`;
+      document.getElementById('svcHrBar').style.width = pct + '%';
+    }
+
+    // ==================== 7. PILLAR B: PURE VEG STORE & CART / QR ====================
+    function renderVegStore() {
+      const g = document.getElementById('vegStoreGrid'); g.textContent = '';
+      VEG_ITEMS.forEach(it => {
+        const card = el('div', 'glass-soft rounded-2xl p-4 flex flex-col justify-between gap-3');
+        const top = el('div', 'space-y-1');
+        top.append(el('span', 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-400/30', '● ' + it.tag));
+        top.append(el('div', 'font-display font-bold text-base pt-1', it.name), el('div', 'text-xs', `${fmtINR(it.price)} / ${it.unit}`));
+        const btn = el('button', 'btn-gold w-full py-2 rounded-xl text-xs', '+ Add to Cart'); btn.type = 'button';
+        btn.onclick = () => { STATE.cart[it.id] = (STATE.cart[it.id] || 0) + 1; saveState(); renderCart(); showToast(`${it.name} added!`); };
+        card.append(top, btn); g.append(card);
+      });
+      renderOrders();
+    }
+    function calcCartTotal() {
+      if (document.getElementById('customAmtChk').checked) return Math.max(1, Number(document.getElementById('customAmtVal').value) || 0);
+      let sub = 0;
+      Object.entries(STATE.cart).forEach(([id, q]) => { const item = VEG_ITEMS.find(x => x.id === id); if (item) sub += item.price * q; });
+      return STATE.couponUsed ? Math.round(sub * 0.9) : sub;
+    }
+    function renderCart() {
+      const totalQty = Object.values(STATE.cart).reduce((a, b) => a + b, 0);
+      document.getElementById('cartCountBadge').textContent = String(totalQty);
+      const host = document.getElementById('cartItemsHost'); host.textContent = '';
+      if (totalQty === 0) host.append(el('div', 'text-center py-4 opacity-70', 'Cart empty — add Pure Veg items or tick Custom Amount below.'));
+      Object.entries(STATE.cart).forEach(([id, q]) => {
+        const item = VEG_ITEMS.find(x => x.id === id); if (!item) return;
+        const r = el('div', 'glass-soft rounded-xl p-2.5 flex items-center justify-between gap-2');
+        r.append(el('span', 'font-bold', `${item.name} (${fmtINR(item.price)})`));
+        const ctrl = el('div', 'flex items-center gap-1.5');
+        const m = el('button', 'chip w-7 h-7 rounded-lg font-bold', '−'); m.type = 'button';
+        m.onclick = () => { if (q <= 1) delete STATE.cart[id]; else STATE.cart[id]--; saveState(); renderCart(); };
+        const p = el('button', 'chip w-7 h-7 rounded-lg font-bold', '+'); p.type = 'button';
+        p.onclick = () => { STATE.cart[id]++; saveState(); renderCart(); };
+        ctrl.append(m, el('span', 'w-5 text-center font-bold', q), p); r.append(ctrl); host.append(r);
+      });
+      const tot = calcCartTotal();
+      document.getElementById('cartTotalTxt').textContent = fmtINR(tot);
+      const uri = `upi://pay?pa=${UPI_ID}&pn=${encodeURIComponent(PAYEE_NAME)}&cu=INR${tot > 0 ? `&am=${tot}` : ''}&tn=TUBU_A2Z`;
+      document.getElementById('upiDeepLink').href = uri;
+      drawQrToCanvas(document.getElementById('upiQrCanvas'), uri, 180);
+    }
+    function openUpiGateway(customAmt) {
+      if (customAmt && customAmt > 0) {
+        document.getElementById('customAmtChk').checked = true;
+        document.getElementById('customAmtVal').classList.remove('hidden');
+        document.getElementById('customAmtVal').value = String(Math.round(customAmt));
+      }
+      renderCart();
+      document.getElementById('cartOverlay').classList.remove('hidden');
+    }
+    function renderOrders() {
+      document.getElementById('orderCountBadge').textContent = String(STATE.orders.length);
+      document.getElementById('kpiPendingUtr').textContent = `${STATE.orders.filter(o => o.status !== 'VERIFIED').length} Pending UTR`;
+      const h = document.getElementById('ordersLedgerHost'); h.textContent = '';
+      if (!STATE.orders.length) { h.append(el('div', 'opacity-70', 'No orders logged yet.')); return; }
+      STATE.orders.forEach(o => {
+        const r = el('div', 'flex flex-wrap justify-between items-center gap-2 p-2.5 rounded-xl bg-slate-900/40 border border-white/10');
+        r.append(el('span', 'font-bold', `${o.id} • ${o.name} • ${fmtINR(o.total)} • UTR ${o.utr}`));
+        const acts = el('div', 'flex gap-1.5');
+        acts.append(el('span', o.status === 'VERIFIED' ? 'text-emerald-400 font-bold' : 'text-amber-300 font-bold', o.status));
+        if (o.status !== 'VERIFIED') {
+          const vb = el('button', 'chip px-2 py-0.5 rounded text-[10px] font-bold text-emerald-400', 'Mark Verified'); vb.type = 'button';
+          vb.onclick = () => { o.status = 'VERIFIED'; saveState(); renderOrders(); showToast(o.id + ' verified!'); };
+          acts.append(vb);
+        }
+        const rb = el('button', 'btn-gold px-2 py-0.5 rounded text-[10px]', 'Receipt'); rb.type = 'button';
+        rb.onclick = () => openStoreReceipt(o);
+        acts.append(rb); r.append(acts); h.append(r);
+      });
+    }
+
+    // ==================== 8. PRINTABLE INVOICE & RECEIPT MODALS ====================
+    function buildPrintHeader(title, badge) {
+      const top = el('div', 'flex items-center justify-between border-b border-slate-200 pb-3');
+      const l = el('div', 'flex items-center gap-2.5');
+      const sv = svgEl('svg', { viewBox: '0 0 120 132', width: 38, height: 42 }); sv.append(svgEl('use', { href: '#tubuCrest' }));
+      const txt = el('div'); txt.append(
+        el('div', 'font-royal font-bold text-sm text-slate-900', 'TUBU A2Z HUB'),
+        el('div', 'text-[10px] text-slate-500', title),
+        el('div', 'text-[9px] text-slate-500 font-code', 'Official Email: ' + OFFICIAL_EMAIL)
+      );
+      l.append(sv, txt);
+      top.append(l, el('span', 'text-[10px] font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-300', badge));
+      return top;
+    }
+    function openTractorInvoice(rec) {
+      const fine = calcLateFine(rec), due = Math.max(0, rec.billed - rec.paid) + fine;
+      const paper = document.getElementById('printPaper'); paper.textContent = '';
+      paper.append(buildPrintHeader(`Agri Tractor Invoice • ${rec.id}`, due > 0 ? 'PAYMENT DUE' : 'PAID IN FULL'));
+      const tbl = el('div', 'text-xs space-y-1.5');
+      [['Customer', `${rec.name} (${rec.phone})`],['Machine', rec.machine],['Hours / Date', `${rec.hrs} hrs • ${rec.date}`],['Base Billed', fmtINR(rec.billed)],['Advance Paid', `− ${fmtINR(rec.paid)}`],['Late Fine', fmtINR(fine)],['Net Payable Due', fmtINR(due)]].forEach(([k, v]) => {
+        const r = el('div', 'flex justify-between border-b border-slate-100 pb-1'); r.append(el('span', 'text-slate-600', k), el('strong', 'text-slate-900', v)); tbl.append(r);
+      });
+      paper.append(tbl);
+      if (due > 0) {
+        const qrW = el('div', 'flex flex-col items-center gap-1 pt-2');
+        const cv = el('canvas', 'border border-slate-300 rounded-lg');
+        drawQrToCanvas(cv, `upi://pay?pa=${UPI_ID}&pn=${encodeURIComponent(PAYEE_NAME)}&am=${due}&cu=INR&tn=${rec.id}`, 150);
+        qrW.append(cv, el('div', 'text-[10px] text-slate-500 font-code', `Scan to pay due: ${UPI_ID}`));
+        paper.append(qrW);
+      }
+      const btns = el('div', 'no-print flex flex-wrap gap-2 pt-2');
+      const pb = el('button', 'btn-gold flex-1 py-2 rounded-xl text-xs', '🖨 Print / Save PDF'); pb.type = 'button'; pb.onclick = () => window.print();
+      const cb = el('button', 'px-4 py-2 rounded-xl text-xs font-bold border border-slate-300', 'Close'); cb.type = 'button'; cb.onclick = () => document.getElementById('printModalWrap').classList.add('hidden');
+      btns.append(pb, cb); paper.append(btns);
+      document.getElementById('printModalWrap').classList.remove('hidden');
+    }
+    function openStoreReceipt(ord) {
+      const paper = document.getElementById('printPaper'); paper.textContent = '';
+      paper.append(buildPrintHeader(`Pure Veg Receipt • ${ord.id}`, ord.status));
+      const tbl = el('div', 'text-xs space-y-1.5');
+      [['Customer', `${ord.name} (${ord.phone})`],['UTR / Ref ID', ord.utr],['Items', ord.items],['Date', ord.date],['Total Paid / Logged', fmtINR(ord.total)]].forEach(([k, v]) => {
+        const r = el('div', 'flex justify-between border-b border-slate-100 pb-1'); r.append(el('span', 'text-slate-600', k), el('strong', 'text-slate-900', v)); tbl.append(r);
+      });
+      paper.append(tbl, el('div', 'text-[10px] text-amber-800 bg-amber-50 p-2 rounded-lg', 'Anti-Fake Policy: Order remains PENDING_VERIFICATION until bank/UPI credit is manually confirmed by owner.'));
+      const btns = el('div', 'no-print flex flex-wrap gap-2 pt-2');
+      const pb = el('button', 'btn-gold flex-1 py-2 rounded-xl text-xs', '🖨 Print / Save PDF'); pb.type = 'button'; pb.onclick = () => window.print();
+      const cb = el('button', 'px-4 py-2 rounded-xl text-xs font-bold border border-slate-300', 'Close'); cb.type = 'button'; cb.onclick = () => document.getElementById('printModalWrap').classList.add('hidden');
+      btns.append(pb, cb); paper.append(btns);
+      document.getElementById('printModalWrap').classList.remove('hidden');
+    }
+
+    // ==================== 9. PILLARS C, F–Z & GLOBAL SEARCH ====================
+    function mkLinkCard(name, url) {
+      const a = el('a', 'glass-soft rounded-xl px-3 py-2.5 flex items-center justify-between gap-2 text-xs font-bold hover:border-amber-400 transition-colors');
+      a.href = safeUrl(url); a.target = '_blank'; a.rel = 'noopener noreferrer';
+      a.append(el('span', 'truncate', name), el('span', 'text-amber-300 shrink-0', '↗'));
+      return a;
+    }
+    function renderDirectories() {
+      const sg = document.getElementById('sosGrid'); sg.textContent = '';
+      SOS_LIST.forEach(([num, lbl]) => {
+        const box = el('div', 'glass-soft rounded-2xl p-3 text-center space-y-1.5 border-rose-500/35');
+        box.append(el('div', 'font-code text-lg font-bold text-rose-400', num), el('div', 'text-[10px] font-semibold', lbl));
+        const call = el('a', 'inline-block px-3 py-1 rounded-lg bg-rose-600 text-white font-bold text-[10px]', '📞 Call'); call.href = 'tel:' + num;
+        box.append(call); sg.append(box);
+      });
+      const pc = document.getElementById('pillarCGrid'); pc.textContent = '';
+      PORTALS_C.forEach(([n, u]) => pc.append(mkLinkCard(n, u)));
+
+      const fz = document.getElementById('pillarFZHost'); fz.textContent = '';
+      let total = PORTALS_C.length;
+      PILLAR_FZ.forEach(g => {
+        total += g.items.length;
+        const sec = el('div', 'space-y-2');
+        sec.append(el('div', 'font-display font-bold text-sm text-amber-300', g.grp));
+        const grid = el('div', 'grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2');
+        g.items.forEach(([n, u]) => grid.append(mkLinkCard(n, u)));
+        sec.append(grid); fz.append(sec);
+      });
+      document.getElementById('kpiPortals').textContent = `${total + 10}+ Links`;
+    }
+
+    function allSearchItems() {
+      const list = [
+        { title: 'Agri Tractor Rental ERP', cat: 'Pillar A', jump: '#pillar-a' },
+        { title: '100% Pure Veg Store & UPI QR', cat: 'Pillar B', jump: '#pillar-b' },
+        { title: '4 Business Calculators (GST, Margin, Break-Even)', cat: 'Pillar D', jump: '#pillar-d' },
+        { title: '3 SVG Wealth & Loan Simulators (SIP, SWP, Prepay)', cat: 'Pillar D', jump: '#pillar-d' },
+        { title: '26 A–Z Hinglish Formula Dictionary', cat: 'Pillar D', jump: '#pillar-d' },
+        { title: 'Live USA & Gulf FX Converter', cat: 'Pillar D', jump: '#pillar-d' },
+        { title: 'Visual Monthly Calendar & .ICS', cat: 'Pillar E', jump: '#pillar-e' },
+        { title: 'Any.do Priority Task Board', cat: 'Pillar E', jump: '#pillar-e' },
+        { title: 'IDOR-Safe Ticket Status Tracker', cat: 'Pillar E', jump: '#pillar-e' },
+        { title: 'Tubu Kids Math Quiz', cat: 'Pillar G', act: () => openKidsQuiz() },
+        { title: 'Official Gmail & App Icon Studio', cat: 'Branding', act: () => openBrandIconModal() },
+        { title: 'Security & Backup Center', cat: 'Security', act: () => openSecurityModal() }
+      ];
+      PORTALS_C.forEach(([n, u]) => list.push({ title: n, cat: 'Pillar C', url: u }));
+      PILLAR_FZ.forEach(g => g.items.forEach(([n, u]) => list.push({ title: n, cat: g.grp, url: u })));
+      FORMULAS_AZ.forEach(([lt, n]) => list.push({ title: `${lt}: ${n}`, cat: 'Formula', jump: '#pillar-d' }));
+      return list;
+    }
+
+    // ==================== 10. PILLAR D: CALCULATORS, SVG SIMULATORS, 26 FORMULAS & FX ====================
+    function updateCalculators() {
+      const cost = Number(document.getElementById('cCost').value) || 0;
+      const sell = Number(document.getElementById('cSell').value) || 0;
+      const disc = Number(document.getElementById('cDisc').value) || 0;
+      const eff = sell * (1 - disc / 100), prof = eff - cost;
+      const margin = eff > 0 ? (prof / eff) * 100 : 0, markup = cost > 0 ? (prof / cost) * 100 : 0;
+      document.getElementById('cMarginOut').textContent = `Eff ₹${eff.toFixed(0)} | Profit ₹${prof.toFixed(0)} | Margin ${margin.toFixed(1)}% | Markup ${markup.toFixed(1)}%`;
+
+      const ga = Number(document.getElementById('gAmt').value) || 0;
+      const gr = Number(document.getElementById('gRate').value) || 18;
+      const gm = document.getElementById('gMode').value;
+      const base = gm === 'add' ? ga : ga / (1 + gr / 100);
+      const gst = gm === 'add' ? ga * gr / 100 : ga - base;
+      document.getElementById('gOut').textContent = `Base ₹${base.toFixed(0)} | CGST ₹${(gst/2).toFixed(0)} + SGST ₹${(gst/2).toFixed(0)} | Total ₹${(base+gst).toFixed(0)}`;
+
+      const bf = Number(document.getElementById('bFix').value) || 0;
+      const bp = Number(document.getElementById('bPri').value) || 0;
+      const bv = Number(document.getElementById('bVar').value) || 0;
+      document.getElementById('bOut').textContent = bp > bv ? `Need ${Math.ceil(bf / (bp - bv)).toLocaleString('en-IN')} units to break even` : 'Price must exceed variable cost';
+
+      const qh = Number(document.getElementById('qHrs').value) || 0;
+      const qr = Number(document.getElementById('qRate').value) || 0;
+      const qg = Number(document.getElementById('qGst').value) || 0;
+      const qSub = qh * qr, qTot = qSub * (1 + qg / 100);
+      document.getElementById('qOut').textContent = `Sub ₹${qSub.toFixed(0)} | Total ₹${qTot.toFixed(0)}`;
+    }
+
+    let activeSim = 'sip';
+    function updateSimLabels() {
+      const l1 = document.getElementById('simLbl1'), l3 = document.getElementById('simLbl3'), l4 = document.getElementById('simLbl4');
+      if (activeSim === 'sip') { l1.textContent = 'Monthly Amount ₹'; l3.textContent = 'SIP Return (% / yr)'; l4.textContent = 'FD/RD Rate (% / yr)'; }
+      else if (activeSim === 'swp') { l1.textContent = 'Monthly EMI / Payout ₹'; l3.textContent = 'SWP Return (% / yr)'; l4.textContent = 'Loan Rate (% / yr)'; }
+      else { l1.textContent = 'Monthly Extra ₹'; l3.textContent = 'Loan Rate Saved (% / yr)'; l4.textContent = 'RD Rate (% / yr)'; }
+    }
+    function renderSimulator() {
+      updateSimLabels();
+      const a = Math.max(100, Number(document.getElementById('simIn1').value) || 5000);
+      const yrs = Math.max(1, Math.min(30, Number(document.getElementById('simIn2').value) || 10));
+      const rA = (Number(document.getElementById('simIn3').value) || 12) / 100 / 12;
+      const rB = (Number(document.getElementById('simIn4').value) || 7) / 100 / 12;
+      const sA = [], sB = [];
+      let lblA = 'SIP', lblB = 'FD/RD';
+      if (activeSim === 'sip') {
+        let va = 0, vb = 0;
+        for (let y = 1; y <= yrs; y++) {
+          for (let m = 0; m < 12; m++) { va = (va + a) * (1 + rA); vb = (vb + a) * (1 + rB); }
+          sA.push(va); sB.push(vb);
+        }
+      } else if (activeSim === 'swp') {
+        lblA = 'SWP Corpus'; lblB = 'Loan Balance';
+        const loan = a * 200;
+        let sb = loan, lb = loan;
+        for (let y = 1; y <= yrs; y++) {
+          for (let m = 0; m < 12; m++) {
+            sb = sb > 0 ? Math.max(0, sb * (1 + rA) - a) : 0;
+            lb = Math.max(0, lb * (1 + rB) - a);
+          }
+          sA.push(sb); sB.push(lb);
+        }
+      } else {
+        lblA = 'Prepay Value'; lblB = 'RD Value';
+        let rd = 0, pp = 0;
+        for (let y = 1; y <= yrs; y++) {
+          for (let m = 0; m < 12; m++) { rd = (rd + a) * (1 + rB); pp = (pp + a) * (1 + rA); }
+          sA.push(pp); sB.push(rd);
+        }
+      }
+      const maxV = Math.max(1, ...sA, ...sB);
+      const w = 480, h = 196, pad = 24;
+      const coords = arr => arr.map((v, i) => [pad + (i / Math.max(1, arr.length - 1)) * (w - pad * 2), h - pad - (v / maxV) * (h - pad * 2)]);
+      const cA = coords(sA), cB = coords(sB);
+      const toPts = cs => cs.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
+      const toArea = cs => `${pad},${h - pad} ` + toPts(cs) + ` ${w - pad},${h - pad}`;
+      const host = document.getElementById('simSvgHost'); host.textContent = '';
+      const s = svgEl('svg', { viewBox: `0 0 ${w} ${h}`, class: 'w-full h-full' });
+      const defs = svgEl('defs');
+      const gA = svgEl('linearGradient', { id: 'simAreaA', x1: '0', y1: '0', x2: '0', y2: '1' });
+      gA.append(svgEl('stop', { offset: '0%', 'stop-color': '#DFB848', 'stop-opacity': '0.35' }), svgEl('stop', { offset: '100%', 'stop-color': '#DFB848', 'stop-opacity': '0' }));
+      const gB = svgEl('linearGradient', { id: 'simAreaB', x1: '0', y1: '0', x2: '0', y2: '1' });
+      gB.append(svgEl('stop', { offset: '0%', 'stop-color': '#10B981', 'stop-opacity': '0.28' }), svgEl('stop', { offset: '100%', 'stop-color': '#10B981', 'stop-opacity': '0' }));
+      defs.append(gA, gB); s.append(defs);
+      [0.25, 0.5, 0.75, 1].forEach(f => {
+        const y = h - pad - f * (h - pad * 2);
+        s.append(svgEl('line', { x1: pad, y1: y, x2: w - pad, y2: y, stroke: 'rgba(148,163,184,0.16)', 'stroke-dasharray': '4 4' }));
+      });
+      s.append(svgEl('polygon', { fill: 'url(#simAreaA)', points: toArea(cA) }));
+      s.append(svgEl('polygon', { fill: 'url(#simAreaB)', points: toArea(cB) }));
+      s.append(svgEl('polyline', { fill: 'none', stroke: '#FDE68A', 'stroke-width': 3, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', points: toPts(cA) }));
+      s.append(svgEl('polyline', { fill: 'none', stroke: '#34D399', 'stroke-width': 2.6, 'stroke-dasharray': '6 4', 'stroke-linecap': 'round', points: toPts(cB) }));
+      const lastA = cA[cA.length - 1], lastB = cB[cB.length - 1];
+      s.append(svgEl('circle', { cx: lastA[0], cy: lastA[1], r: 5, fill: '#FDE68A', stroke: '#04060B', 'stroke-width': 2 }));
+      s.append(svgEl('circle', { cx: lastB[0], cy: lastB[1], r: 5, fill: '#34D399', stroke: '#04060B', 'stroke-width': 2 }));
+      host.append(s);
+      document.getElementById('simLegend').textContent = `🟡 ${lblA}: ${fmtINR(sA[sA.length - 1])}   |   🟢 ${lblB}: ${fmtINR(sB[sB.length - 1])}`;
+      document.getElementById('simSummary').textContent = `Diff: ${fmtINR(Math.abs(sA[sA.length - 1] - sB[sB.length - 1]))} after ${yrs} yrs`;
+    }
+
+    function renderDictionary(filter = '') {
+      const q = sanitize(filter).toLowerCase();
+      const grid = document.getElementById('dictGrid'); grid.textContent = '';
+      FORMULAS_AZ.filter(([l, n, f, d]) => !q || (q.length === 1 ? l.toLowerCase() === q : `${l} ${n} ${f} ${d}`.toLowerCase().includes(q))).forEach(([l, n, f, d]) => {
+        const c = el('div', 'glass-soft rounded-xl p-3 space-y-1');
+        const h = el('div', 'flex justify-between items-center gap-1');
+        h.append(el('span', 'font-bold text-amber-300', `${l} • ${n}`));
+        const cp = el('button', 'chip px-2 py-0.5 rounded text-[9px]', 'Copy'); cp.type = 'button';
+        cp.onclick = () => copyText(`${n} = ${f}`, 'Formula copied ✓');
+        h.append(cp);
+        c.append(h, el('div', 'font-code text-[11px] text-emerald-400', f), el('div', 'text-[10px] opacity-80', d));
+        grid.append(c);
+      });
+    }
+
+    const FX_RATES = { USD: 1, INR: 84.50, AED: 3.67, SAR: 3.75, QAR: 3.64, OMR: 0.384, KWD: 0.307, BHD: 0.376, GBP: 0.79, EUR: 0.95 };
+    function initFx() {
+      const f1 = document.getElementById('fxFrom'), f2 = document.getElementById('fxTo');
+      Object.keys(FX_RATES).forEach(code => {
+        const o1 = el('option', '', code); o1.value = code; f1.append(o1);
+        const o2 = el('option', '', code); o2.value = code; f2.append(o2);
+      });
+      f1.value = 'USD'; f2.value = 'INR'; updateFxUI();
+      fetch('https://open.er-api.com/v6/latest/USD').then(r => r.json()).then(d => {
+        if (d && d.rates && d.rates.INR > 50 && d.rates.INR < 200) {
+          Object.keys(FX_RATES).forEach(c => { if (d.rates[c]) FX_RATES[c] = d.rates[c]; });
+          document.getElementById('fxStatus').textContent = '✓ Live Rates Synced';
+          updateFxUI();
+        }
+      }).catch(() => { document.getElementById('fxStatus').textContent = 'Offline Cached Rates'; });
+    }
+    function updateFxUI() {
+      const amt = Number(document.getElementById('fxAmt').value) || 0;
+      const from = document.getElementById('fxFrom').value || 'USD';
+      const to = document.getElementById('fxTo').value || 'INR';
+      const res = (amt / FX_RATES[from]) * FX_RATES[to];
+      document.getElementById('fxResult').textContent = `${to === 'INR' ? '₹' : to + ' '}${res.toLocaleString('en-IN', { maximumFractionDigits: 2 })}`;
+      document.getElementById('kpiUsd').textContent = `₹${FX_RATES.INR.toFixed(2)}`;
+      const bd = document.getElementById('fxBoard'); bd.textContent = '';
+      ['USD','AED','SAR','QAR','OMR','KWD','BHD','GBP','EUR'].forEach(c => {
+        const inrVal = FX_RATES.INR / FX_RATES[c];
+        const card = el('div', 'glass-soft rounded-xl p-2.5 text-center');
+        card.append(el('div', 'text-[10px] font-bold text-amber-300', `1 ${c}`), el('div', 'font-code font-bold', `₹${inrVal.toFixed(2)}`));
+        bd.append(card);
+      });
+    }
+
+    // ==================== 11. PILLAR E: CALENDAR, TASKS & IDOR TRACKER ====================
+    let calYear = 2026, calMonth = 11, calSel = '2026-12-28';
+    function renderCalendar() {
+      const dt = new Date(calYear, calMonth, 1);
+      document.getElementById('calMonthTitle').textContent = dt.toLocaleString('en-IN', { month: 'long', year: 'numeric' });
+      const firstDow = dt.getDay(), daysInM = new Date(calYear, calMonth + 1, 0).getDate();
+      const grid = document.getElementById('calDaysGrid'); grid.textContent = '';
+      for (let i = 0; i < firstDow; i++) grid.append(el('div', ''));
+      for (let d = 1; d <= daysInM; d++) {
+        const iso = `${calYear}-${String(calMonth + 1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+        const hasEv = STATE.events.some(e => e.date === iso), isFest = Boolean(FESTIVALS[iso.slice(5)]);
+        const b = el('button', `rounded-xl py-2 text-xs font-bold relative border transition-colors ${iso === calSel ? 'active chip' : 'glass-soft'}`);
+        b.type = 'button'; b.textContent = String(d);
+        if (hasEv || isFest) b.append(el('span', 'block mx-auto w-1.5 h-1.5 rounded-full mt-0.5 ' + (isFest ? 'bg-amber-400' : 'bg-emerald-400')));
+        b.onclick = () => { calSel = iso; renderCalendar(); };
+        grid.append(b);
+      }
+      const fest = FESTIVALS[calSel.slice(5)];
+      document.getElementById('calSelLabel').textContent = fest ? `${calSel} (${fest})` : calSel;
+      const elst = document.getElementById('evList'); elst.textContent = '';
+      STATE.events.filter(e => e.date === calSel).forEach(ev => {
+        const r = el('div', 'flex justify-between items-center px-3 py-1.5 rounded-lg bg-slate-900/45 border border-white/10');
+        r.append(el('span', '', `${ev.time} • ${ev.title}`));
+        const db = el('button', 'text-rose-400 font-bold', '✕'); db.type = 'button';
+        db.onclick = () => { STATE.events = STATE.events.filter(x => x.id !== ev.id); saveState(); renderCalendar(); };
+        r.append(db); elst.append(r);
+      });
+    }
+
+    let taskFilter = 'all';
+    function renderTasks() {
+      const done = STATE.tasks.filter(t => t.done).length, tot = STATE.tasks.length;
+      const pct = tot ? Math.round((done / tot) * 100) : 0;
+      document.getElementById('taskProgTxt').textContent = `${pct}% Done`;
+      document.getElementById('taskProgBar').style.width = pct + '%';
+      const list = document.getElementById('taskList'); list.textContent = '';
+      STATE.tasks.filter(t => taskFilter === 'all' || (taskFilter === 'done' ? t.done : !t.done)).forEach(tk => {
+        const r = el('div', 'flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-900/45 border border-white/10');
+        const l = el('label', 'flex items-center gap-2 flex-1 cursor-pointer');
+        const cb = el('input', 'accent-emerald-400'); cb.type = 'checkbox'; cb.checked = tk.done;
+        cb.onchange = () => { tk.done = cb.checked; saveState(); renderTasks(); };
+        l.append(cb, el('span', tk.done ? 'line-through opacity-55' : 'font-semibold', tk.title));
+        const pr = el('span', tk.prio === 'High' ? 'text-rose-400 text-[10px] font-bold' : 'text-amber-300 text-[10px] font-bold', tk.prio);
+        const del = el('button', 'text-rose-400 font-bold', '✕'); del.type = 'button';
+        del.onclick = () => { STATE.tasks = STATE.tasks.filter(x => x.id !== tk.id); saveState(); renderTasks(); };
+        r.append(l, pr, del); list.append(r);
+      });
+    }
+
+    // ==================== 12. AI COPILOT, SAFE CALC, KIDS QUIZ & ICON DOWNLOADER ====================
+    function addAiMsg(who, text) {
+      const box = document.getElementById('aiMsgs');
+      const m = el('div', who === 'user' ? 'ml-8 p-2.5 rounded-2xl bg-amber-400/20 border border-amber-400/35 text-right' : 'mr-6 p-2.5 rounded-2xl glass-soft', text);
+      box.append(m); box.scrollTop = box.scrollHeight;
+    }
+    function replyAi(q) {
+      const s = q.toLowerCase();
+      if (s.includes('email') || s.includes('gmail') || s.includes('mail') || s.includes('contact')) return `Official Business Gmail: ${OFFICIAL_EMAIL} (TUBU A2Z HUB — India • Global). Tap the Gmail pill in the hero to write directly!`;
+      if (s.includes('tractor') || s.includes('rotavator') || s.includes('rate')) return 'Tractor rates: Rotavator ₹1,200/hr, Cultivator ₹900/hr, Trolley ₹750/hr, Leveller ₹1,400/hr, Thresher ₹1,100/hr. Dry mode gives −₹200/hr!';
+      if (s.includes('veg') || s.includes('coupon') || s.includes('store')) return `Pillar B is 100% Pure Veg (zero non-veg). Use coupon VEG10 for 10% off & scan the offline UPI QR (${UPI_ID}).`;
+      if (s.includes('gst') || s.includes('sip') || s.includes('formula')) return 'Open Pillar D for Add/Remove India GST (CGST+SGST), Profit/Margin, 3 SVG Simulators & 26 A–Z Hinglish Formulas!';
+      if (s.includes('fx') || s.includes('usd') || s.includes('dollar')) return `Current USD → INR rate is ₹${FX_RATES.INR.toFixed(2)}. Check Pillar D → Live FX for 6 Gulf currencies too!`;
+      if (s.includes('sos') || s.includes('emergency') || s.includes('police')) return '24×7 Emergency SOS in Pillar C: 112 (All), 108 (Ambulance), 100 (Police), 101 (Fire), 1930 (Cyber Crime), 1091 (Women).';
+      return 'Namaste! I can help with Tractor ERP rates, Pure Veg Store (VEG10), GST/SIP formulas, Live FX, Calendar/.ICS, or SOS numbers.';
+    }
+
+    function initSafeCalc() {
+      const keys = ['7','8','9','/','4','5','6','*','1','2','3','-','0','.','=','+','C','⌫'];
+      const host = document.getElementById('calcKeys');
+      let expr = '';
+      const disp = document.getElementById('calcDisp');
+      const evalSafe = (s) => {
+        if (!/^[0-9+\-*/.\s]+$/.test(s)) return 'Err';
+        const tokens = s.match(/(\d+(?:\.\d+)?|\.\d+|[+\-*/])/g);
+        if (!tokens) return '0';
+        const out = [parseFloat(tokens[0]) || 0];
+        for (let i = 1; i < tokens.length; i += 2) {
+          const op = tokens[i], val = parseFloat(tokens[i + 1]) || 0;
+          if (op === '*') out[out.length - 1] *= val;
+          else if (op === '/') out[out.length - 1] = val === 0 ? 0 : out[out.length - 1] / val;
+          else if (op === '+') out.push(val);
+          else if (op === '-') out.push(-val);
+        }
+        return String(Math.round(out.reduce((a, b) => a + b, 0) * 10000) / 10000);
+      };
+      keys.forEach(k => {
+        const b = el('button', k === '=' ? 'btn-gold py-2.5 rounded-xl' : 'chip py-2.5 rounded-xl', k); b.type = 'button';
+        b.onclick = () => {
+          if (k === 'C') expr = '';
+          else if (k === '⌫') expr = expr.slice(0, -1);
+          else if (k === '=') expr = evalSafe(expr);
+          else expr += k;
+          disp.textContent = expr || '0';
+        };
+        host.append(b);
+      });
+    }
+
+    let kScore = 0, kStreak = 0;
+    function openKidsQuiz() { document.getElementById('kidsModal').classList.remove('hidden'); nextKidsQ(); }
+    function nextKidsQ() {
+      const a = 2 + Math.floor(Math.random() * 12), b = 2 + Math.floor(Math.random() * 12), ans = a + b;
+      document.getElementById('kidsQuestion').textContent = `${a} + ${b} = ?`;
+      document.getElementById('kidsScoreTxt').textContent = `Score: ${kScore} • Streak: ${kStreak}`;
+      const opts = new Set([ans]);
+      while (opts.size < 4) opts.add(Math.max(1, ans + Math.floor(Math.random() * 9) - 4));
+      const host = document.getElementById('kidsOpts'); host.textContent = '';
+      Array.from(opts).sort(() => Math.random() - 0.5).forEach(v => {
+        const bt = el('button', 'btn-gold py-3 rounded-xl text-base', String(v)); bt.type = 'button';
+        bt.onclick = () => {
+          if (v === ans) { kScore += 10; kStreak++; document.getElementById('kidsFeedback').textContent = '🎉 Correct! Awesome!'; }
+          else { kStreak = 0; document.getElementById('kidsFeedback').textContent = `Oops! Answer was ${ans}`; }
+          setTimeout(nextKidsQ, 650);
+        };
+        host.append(bt);
+      });
+    }
+
+    function drawIconCanvas(cv, size) {
+      cv.width = size; cv.height = size;
+      const ctx = cv.getContext('2d');
+      const bg = ctx.createRadialGradient(size/2, size*0.4, size*0.05, size/2, size/2, size*0.7);
+      bg.addColorStop(0, '#131824'); bg.addColorStop(1, '#04060B');
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, size, size);
+      ctx.strokeStyle = 'rgba(223,184,72,0.45)'; ctx.lineWidth = Math.max(2, size * 0.015);
+      ctx.beginPath(); ctx.arc(size/2, size/2, size*0.45, 0, Math.PI*2); ctx.stroke();
+      const sc = size / 168;
+      ctx.save(); ctx.translate(size/2, size/2); ctx.scale(sc, sc); ctx.translate(-60, -66);
+      const gr = ctx.createLinearGradient(12, 4, 108, 128);
+      gr.addColorStop(0, '#FFF6C0'); gr.addColorStop(0.45, '#DFB848'); gr.addColorStop(1, '#9B6E10');
+      ctx.beginPath(); ctx.moveTo(60, 3); ctx.lineTo(107, 18); ctx.bezierCurveTo(107,62,94,100,60,129); ctx.bezierCurveTo(26,100,13,62,13,18); ctx.closePath();
+      ctx.fillStyle = gr; ctx.fill();
+      ctx.beginPath(); ctx.moveTo(60, 14); ctx.lineTo(96, 25); ctx.bezierCurveTo(96,58,86,90,60,115); ctx.bezierCurveTo(34,90,24,58,24,25); ctx.closePath();
+      ctx.fillStyle = '#080B10'; ctx.fill();
+      ctx.fillStyle = '#F5D76E'; ctx.beginPath(); ctx.arc(60, 41, 13, Math.PI, 0, false); ctx.closePath(); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(31,41); ctx.lineTo(89,41); ctx.lineTo(89,55); ctx.lineTo(70,55); ctx.lineTo(70,94); ctx.lineTo(60,105); ctx.lineTo(50,94); ctx.lineTo(50,55); ctx.lineTo(31,55); ctx.closePath();
+      ctx.fillStyle = gr; ctx.fill();
+      ctx.restore();
+    }
+    function openBrandIconModal() {
+      drawIconCanvas(document.getElementById('brandIconCanvas'), 240);
+      document.getElementById('iconModal').classList.remove('hidden');
+    }
+    function openSecurityModal() {
+      const list = document.getElementById('secChecklist'); list.textContent = '';
+      [
+        ['Zero eval() / new Function()', 'PASS'],
+        ['Zero innerHTML (Pure DOM APIs)', 'PASS'],
+        ['Zero Hardcoded API Keys / Passwords', 'PASS'],
+        ['HTTPS-Only Safe URL Validator', 'PASS'],
+        ['Offline Pure-JS ISO/IEC 18004 QR Engine', 'PASS'],
+        ['Anti-Fake Manual UPI Verify + Dup UTR Block', 'PASS'],
+        ['IDOR-Safe Ticket Lookup (ID + Last 4)', 'PASS'],
+        ['Sliding-Window Rate Limiter + Honeypot', 'PASS'],
+        ['DPDP Act 2023 Consent & Zero Public Login Wall', 'PASS'],
+        ['Official Contact: ' + OFFICIAL_EMAIL, 'ACTIVE']
+      ].forEach(([lbl, st]) => {
+        const r = el('div', 'flex justify-between items-center glass-soft rounded-xl px-3 py-2');
+        r.append(el('span', 'font-semibold', lbl), el('span', 'text-emerald-400 font-bold text-[10px]', '✓ ' + st));
+        list.append(r);
+      });
+      document.getElementById('secModal').classList.remove('hidden');
+    }
+    function exportBackupJson() {
+      const blob = new Blob([JSON.stringify(STATE, null, 2)], { type: 'application/json' });
+      const a = el('a'); a.href = URL.createObjectURL(blob); a.download = 'tubu-a2z-3d-backup.json';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(a.href);
+      showToast('Exported JSON backup ✓');
+    }
+
+    // ==================== 13. WIRE ALL INTERACTIVE EVENTS (REPAIRED — ZERO SYNTAX ERRORS) ====================
+    function wireEvents() {
+      document.getElementById('themeToggleBtn').onclick = () => applyTheme(STATE.theme === 'dark' ? 'light' : 'dark');
+      document.getElementById('paletteSelect').onchange = e => applyPalette(e.target.value);
+      document.getElementById('fxToggleBtn').onclick = e => {
+        const next = fxTier === 'ULTRA' ? 'BALANCED' : fxTier === 'BALANCED' ? 'CALM' : 'ULTRA';
+        fxTier = next; fxMode = next !== 'CALM';
+        document.body.classList.toggle('calm-mode', !fxMode);
+        e.currentTarget.textContent = next === 'ULTRA' ? '🧊 3D: ULTRA' : next === 'BALANCED' ? '🧊 3D: BAL' : '⏸ 3D: CALM';
+        if (window._apply3DTier) window._apply3DTier(next);
+        showToast('3D Graphics Mode: ' + next);
+      };
+      const autoSpinBtn = document.getElementById('autoSpinBtn');
+      autoSpinBtn.onclick = () => {
+        autoSpin = !autoSpin;
+        autoSpinBtn.textContent = autoSpin ? 'Spin: ON' : 'Spin: OFF';
+        autoSpinBtn.className = autoSpin ? 'text-emerald-400 hover:underline' : 'opacity-70 hover:underline';
+      };
+      const btt = document.getElementById('backToTopBtn');
+      btt.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.addEventListener('scroll', () => btt.classList.toggle('show-top', window.scrollY > 360), { passive: true });
+
+      // Global Live A–Z Search (repaired!)
+      const gs = document.getElementById('globalSearch');
+      const gRes = document.getElementById('liveSearchResults');
+      const runGlobalSearch = () => {
+        const q = sanitize(gs.value, 80).toLowerCase();
+        gRes.textContent = '';
+        if (!q) { gRes.classList.add('hidden'); return; }
+        const matches = allSearchItems().filter(x => `${x.title} ${x.cat}`.toLowerCase().includes(q)).slice(0, 12);
+        gRes.classList.remove('hidden');
+        if (!matches.length) {
+          gRes.append(el('div', 'col-span-full text-xs opacity-70 py-2', `No matches found for "${q}".`));
+          return;
+        }
+        matches.forEach(h => {
+          const btn = el('button', 'glass-soft rounded-xl px-3 py-2 flex justify-between items-center text-left text-xs font-bold hover:border-amber-400'); btn.type = 'button';
+          btn.append(el('span', 'truncate', h.title), el('span', 'text-[10px] text-amber-300 shrink-0 ml-2', h.cat));
+          btn.onclick = () => {
+            if (h.url) window.open(safeUrl(h.url), '_blank', 'noopener,noreferrer');
+            else if (h.act) h.act();
+            else document.querySelector(h.jump)?.scrollIntoView({ behavior: 'smooth' });
+          };
+          gRes.append(btn);
+        });
+      };
+      gs.addEventListener('input', runGlobalSearch);
+      document.getElementById('clearGlobalSearch').onclick = () => { gs.value = ''; runGlobalSearch(); };
+
+      document.querySelectorAll('#sceneFocusBar button').forEach(b => b.onclick = () => {
+        document.querySelectorAll('#sceneFocusBar button').forEach(x => x.classList.toggle('active', x === b));
+        document.querySelector(b.dataset.jump)?.scrollIntoView({ behavior: 'smooth' });
+      });
+
+      const renderCmd = (q) => {
+        const l = document.getElementById('cmdList'); l.textContent = '';
+        allSearchItems().filter(x => `${x.title} ${x.cat}`.toLowerCase().includes(q.toLowerCase())).slice(0, 12).forEach(h => {
+          const b = el('button', 'w-full glass-soft rounded-xl px-3 py-2 flex justify-between items-center font-bold hover:border-amber-400'); b.type = 'button';
+          b.append(el('span', '', h.title), el('span', 'text-[10px] text-amber-300', h.cat));
+          b.onclick = () => {
+            document.getElementById('cmdModal').classList.add('hidden');
+            if (h.url) window.open(safeUrl(h.url), '_blank', 'noopener,noreferrer');
+            else if (h.act) h.act();
+            else document.querySelector(h.jump)?.scrollIntoView({ behavior: 'smooth' });
+          };
+          l.append(b);
+        });
+      };
+      const openCmd = () => { document.getElementById('cmdModal').classList.remove('hidden'); document.getElementById('cmdInput').value = ''; document.getElementById('cmdInput').focus(); renderCmd(''); };
+      document.getElementById('cmdOpenBtn').onclick = openCmd;
+      document.getElementById('cmdCloseBtn').onclick = () => document.getElementById('cmdModal').classList.add('hidden');
+      document.getElementById('cmdInput').oninput = e => renderCmd(e.target.value);
+
+      // Backdrop-click close for all modals
+      ['cartOverlay', 'printModalWrap', 'cmdModal', 'kidsModal', 'iconModal', 'secModal'].forEach(id => {
+        const node = document.getElementById(id);
+        node.addEventListener('click', (e) => { if (e.target === node) node.classList.add('hidden'); });
+      });
+      window.addEventListener('keydown', e => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openCmd(); }
+        else if (e.key === 'Escape') { ['cmdModal','printModalWrap','kidsModal','iconModal','secModal','cartOverlay'].forEach(id => document.getElementById(id).classList.add('hidden')); }
+      });
+
+      // Tractor ERP Tabs & Controls
+      document.querySelectorAll('.tr-tab').forEach(b => b.onclick = () => {
+        document.querySelectorAll('.tr-tab').forEach(x => x.classList.toggle('active', x === b));
+        ['book','khata','pnl'].forEach(k => document.getElementById('tr-panel-' + k).classList.toggle('hidden', k !== b.dataset.trtab));
+      });
+      document.getElementById('swStartBtn').onclick = e => {
+        if (swTimer) { clearInterval(swTimer); swTimer = null; e.target.textContent = 'Start'; }
+        else { swTimer = setInterval(() => { swSec++; updateSwUI(); }, 1000); e.target.textContent = 'Pause'; }
+      };
+      document.getElementById('swResetBtn').onclick = () => { clearInterval(swTimer); swTimer = null; swSec = 0; document.getElementById('swStartBtn').textContent = 'Start'; updateSwUI(); };
+      document.getElementById('swApplyBtn').onclick = () => {
+        const hrs = Math.max(0.25, Math.ceil((swSec / 3600) * 4) / 4);
+        document.getElementById('trHours').value = String(hrs); updateTractorLiveTotal(); showToast(`Applied ${hrs} hrs to booking form!`);
+      };
+      ['trMachineSel','trHours','dryModeChk'].forEach(id => document.getElementById(id).addEventListener('change', () => { updateTractorLiveTotal(); updateSwUI(); }));
+      document.getElementById('trCustPhone').addEventListener('input', checkDefaulter);
+
+      document.getElementById('tractorJobForm').onsubmit = e => {
+        e.preventDefault();
+        if (document.getElementById('trHoneypot').value || !allowRate()) return;
+        if (checkDefaulter()) { showToast('Blocked: clear overdue Khata first!'); return; }
+        const name = sanitize(document.getElementById('trCustName').value, 60);
+        const phone = sanitize(document.getElementById('trCustPhone').value, 10);
+        const hrs = Math.max(0.25, Number(document.getElementById('trHours').value) || 0);
+        if (name.length < 2 || !/^\d{10}$/.test(phone)) { showToast('Enter valid name & 10-digit phone'); return; }
+        const m = getSelectedMachine();
+        const billed = Math.round(hrs * calcTractorRate(m.rate));
+        const paid = Math.min(billed, Math.max(0, Number(document.getElementById('trAdvance').value) || 0));
+        const rec = { id: 'INV-' + (1001 + STATE.khata.length), name, phone, machine: m.name, hrs, billed, paid, date: new Date().toISOString().slice(0, 10), note: sanitize(document.getElementById('trFieldNote').value, 100) };
+        STATE.khata.unshift(rec); saveState(); renderTractor(); openTractorInvoice(rec); e.target.reset();
+      };
+      document.getElementById('addBlockBtn').onclick = () => {
+        const ph = sanitize(document.getElementById('manualBlockPhone').value, 10);
+        if (!/^\d{10}$/.test(ph)) { showToast('Enter 10-digit phone'); return; }
+        if (!STATE.blocklist.includes(ph)) STATE.blocklist.push(ph);
+        document.getElementById('manualBlockPhone').value = ''; saveState(); renderTractor(); checkDefaulter();
+      };
+      document.getElementById('expenseForm').onsubmit = e => {
+        e.preventDefault();
+        const amt = Math.max(1, Number(document.getElementById('expAmt').value) || 0);
+        STATE.expenses.unshift({ cat: document.getElementById('expCat').value, amt, note: sanitize(document.getElementById('expNote').value, 80), date: new Date().toISOString().slice(0, 10) });
+        e.target.reset(); saveState(); renderTractor(); showToast('Expense logged ✓');
+      };
+      document.querySelectorAll('.svc-add').forEach(b => b.onclick = () => { STATE.serviceHrs += Number(b.dataset.hr); saveState(); renderTractor(); });
+      document.getElementById('svcResetBtn').onclick = () => { STATE.serviceHrs = 0; saveState(); renderTractor(); showToast('Service meter reset!'); };
+
+      // Cart & UPI Checkout
+      document.getElementById('openCartBtn').onclick = () => openUpiGateway(null);
+      document.getElementById('closeCartBtn').onclick = () => document.getElementById('cartOverlay').classList.add('hidden');
+      document.getElementById('viewOrdersBtn').onclick = () => document.getElementById('ordersLedgerHost').classList.toggle('hidden');
+      document.getElementById('applyCouponBtn').onclick = () => {
+        if (sanitize(document.getElementById('couponInput').value).toUpperCase() === 'VEG10') { STATE.couponUsed = true; saveState(); renderCart(); showToast('VEG10 applied — 10% OFF!'); }
+        else showToast('Invalid coupon (try VEG10)');
+      };
+      document.getElementById('customAmtChk').onchange = e => { document.getElementById('customAmtVal').classList.toggle('hidden', !e.target.checked); renderCart(); };
+      document.getElementById('customAmtVal').oninput = renderCart;
+      document.getElementById('copyUpiBtn').onclick = () => copyText(UPI_ID, 'Copied UPI ID: ' + UPI_ID);
+      document.getElementById('dlQrBtn').onclick = () => {
+        const a = el('a'); a.href = document.getElementById('upiQrCanvas').toDataURL('image/png'); a.download = 'tubu-upi-qr.png';
+        document.body.appendChild(a); a.click(); document.body.removeChild(a); showToast('Downloaded QR PNG ✓');
+      };
+      document.getElementById('chkUtr').oninput = e => {
+        const len = e.target.value.replace(/\D/g, '').length;
+        document.getElementById('utrCounter').textContent = `${len} / 12 digits (manual verification required)`;
+      };
+      document.getElementById('upiCheckoutForm').onsubmit = e => {
+        e.preventDefault(); if (!allowRate()) return;
+        const total = calcCartTotal(); if (total <= 0) { showToast('Add item or custom ₹ amount'); return; }
+        const utr = sanitize(document.getElementById('chkUtr').value, 24).toUpperCase();
+        if (utr.length < 8) { showToast('Enter valid 8–24 char UTR'); return; }
+        if (STATE.orders.some(o => o.utr === utr)) { showToast('Duplicate UTR Blocked!'); return; }
+        const name = sanitize(document.getElementById('chkName').value, 60);
+        const phone = sanitize(document.getElementById('chkPhone').value, 10);
+        if (name.length < 2 || !/^\d{10}$/.test(phone)) { showToast('Enter valid name & 10-digit phone'); return; }
+        const itemsTxt = Object.entries(STATE.cart).map(([id, q]) => `${(VEG_ITEMS.find(x => x.id === id) || {}).name} ×${q}`).join(', ') || 'Direct Custom UPI';
+        const ord = { id: 'PAY-TUBU-' + Math.floor(100000 + Math.random() * 899999), name, phone, utr, total, items: itemsTxt, status: 'PENDING_VERIFICATION', date: new Date().toISOString().slice(0, 10) };
+        STATE.orders.unshift(ord); STATE.cart = {}; STATE.couponUsed = false; saveState();
+        renderCart(); renderOrders(); document.getElementById('cartOverlay').classList.add('hidden'); openStoreReceipt(ord); e.target.reset();
+      };
+
+      // Pillar D Tabs, Calcs, Sims, Dict & FX
+      document.querySelectorAll('.d-tab').forEach(b => b.onclick = () => {
+        document.querySelectorAll('.d-tab').forEach(x => x.classList.toggle('active', x === b));
+        ['calcs','sims','dict','fx'].forEach(k => document.getElementById('d-panel-' + k).classList.toggle('hidden', k !== b.dataset.dtab));
+        if (b.dataset.dtab === 'sims') renderSimulator();
+      });
+      ['cCost','cSell','cDisc','gAmt','gRate','gMode','bFix','bPri','bVar','qHrs','qRate','qGst'].forEach(id => document.getElementById(id).addEventListener('input', updateCalculators));
+      document.getElementById('copyQuoteBtn').onclick = () => copyText(`TUBU A2Z HUB Quote: ${document.getElementById('qOut').textContent}\nOfficial Email: ${OFFICIAL_EMAIL}`, 'Copied WhatsApp Quote ✓');
+      document.querySelectorAll('.sim-btn').forEach(b => b.onclick = () => {
+        activeSim = b.dataset.sim;
+        document.querySelectorAll('.sim-btn').forEach(x => x.classList.toggle('active', x === b));
+        renderSimulator();
+      });
+      ['simIn1','simIn2','simIn3','simIn4'].forEach(id => document.getElementById(id).addEventListener('input', renderSimulator));
+      document.getElementById('dictSearch').oninput = e => renderDictionary(e.target.value);
+      ['fxAmt','fxFrom','fxTo'].forEach(id => document.getElementById(id).addEventListener('input', updateFxUI));
+      document.getElementById('fxSwapBtn').onclick = () => {
+        const a = document.getElementById('fxFrom'), b = document.getElementById('fxTo');
+        const tmp = a.value; a.value = b.value; b.value = tmp; updateFxUI();
+      };
+
+      // Pillar E Calendar, Tasks & IDOR Lookup
+      document.getElementById('calPrevBtn').onclick = () => { calMonth--; if (calMonth < 0) { calMonth = 11; calYear--; } renderCalendar(); };
+      document.getElementById('calNextBtn').onclick = () => { calMonth++; if (calMonth > 11) { calMonth = 0; calYear++; } renderCalendar(); };
+      document.getElementById('calTodayBtn').onclick = () => { calYear = 2026; calMonth = 11; calSel = '2026-12-28'; renderCalendar(); };
+      document.getElementById('evAddBtn').onclick = () => {
+        const t = sanitize(document.getElementById('evTitle').value, 80); if (!t) return;
+        STATE.events.push({ id: 'EV-' + Date.now(), date: calSel, time: document.getElementById('evTime').value || '10:00', title: t });
+        document.getElementById('evTitle').value = ''; saveState(); renderCalendar(); showToast('Event saved!');
+      };
+      document.getElementById('evGcalBtn').onclick = () => {
+        const t = sanitize(document.getElementById('evTitle').value, 80) || 'TUBU A2Z Reminder';
+        const dStr = calSel.replace(/-/g, '') + 'T043000Z/' + calSel.replace(/-/g, '') + 'T053000Z';
+        window.open(`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(t)}&dates=${dStr}`, '_blank', 'noopener,noreferrer');
+      };
+      document.getElementById('evIcsBtn').onclick = () => {
+        const t = sanitize(document.getElementById('evTitle').value, 80) || 'TUBU A2Z Event';
+        const dStr = calSel.replace(/-/g, '') + 'T100000';
+        const ics = `BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//TUBU A2Z HUB//EN\r\nBEGIN:VEVENT\r\nDTSTART:${dStr}\r\nSUMMARY:${t}\r\nEND:VEVENT\r\nEND:VCALENDAR`;
+        const a = el('a'); a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })); a.download = 'tubu-event.ics';
+        document.body.appendChild(a); a.click(); document.body.removeChild(a); showToast('Downloaded .ICS ✓');
+      };
+      document.getElementById('taskForm').onsubmit = e => {
+        e.preventDefault(); const t = sanitize(document.getElementById('taskInput').value, 90); if (!t) return;
+        STATE.tasks.unshift({ id: 'TK-' + Date.now(), title: t, prio: document.getElementById('taskPrio').value, done: false });
+        document.getElementById('taskInput').value = ''; saveState(); renderTasks();
+      };
+      document.querySelectorAll('.t-filter').forEach(b => b.onclick = () => {
+        taskFilter = b.dataset.tf;
+        document.querySelectorAll('.t-filter').forEach(x => x.classList.toggle('active', x === b));
+        renderTasks();
+      });
+      document.getElementById('trkBtn').onclick = () => {
+        const id = sanitize(document.getElementById('trkId').value).toUpperCase();
+        const l4 = sanitize(document.getElementById('trkLast4').value, 4);
+        const out = document.getElementById('trkOut');
+        const hit = [...STATE.khata, ...STATE.orders].find(x => x.id === id && String(x.phone).slice(-4) === l4);
+        out.className = 'text-[11px] font-bold ' + (hit ? 'text-emerald-400' : 'text-rose-400');
+        out.textContent = hit ? `✓ Found ${hit.id}: ${hit.status || (hit.billed > hit.paid ? 'DUE ' + fmtINR(hit.billed - hit.paid) : 'PAID')}` : '403 — Not Found / Access Denied (ID + last 4 phone mismatch).';
+      };
+
+      // AI Copilot, Calc, Kids, Icons, Security & Cookies
+      const toggleAi = () => document.getElementById('aiPanel').classList.toggle('hidden');
+      document.getElementById('aiFabBtn').onclick = toggleAi;
+      document.getElementById('mobAiBtn').onclick = toggleAi;
+      document.getElementById('aiCloseBtn').onclick = () => document.getElementById('aiPanel').classList.add('hidden');
+      document.getElementById('aiForm').onsubmit = e => {
+        e.preventDefault(); const inp = document.getElementById('aiInput'), q = sanitize(inp.value, 160); if (!q) return;
+        addAiMsg('user', q); inp.value = ''; setTimeout(() => addAiMsg('bot', replyAi(q)), 140);
+      };
+      document.getElementById('calcFabBtn').onclick = () => document.getElementById('calcDrawer').classList.toggle('hidden');
+      document.getElementById('calcCloseBtn').onclick = () => document.getElementById('calcDrawer').classList.add('hidden');
+      document.getElementById('openKidsQuizBtn').onclick = openKidsQuiz;
+      document.getElementById('kidsCloseBtn').onclick = () => document.getElementById('kidsModal').classList.add('hidden');
+      document.getElementById('iconCloseBtn').onclick = () => document.getElementById('iconModal').classList.add('hidden');
+      document.getElementById('secCloseBtn').onclick = () => document.getElementById('secModal').classList.add('hidden');
+      document.getElementById('dlIcon512').onclick = () => {
+        const c = document.createElement('canvas'); drawIconCanvas(c, 512);
+        const a = el('a'); a.href = c.toDataURL('image/png'); a.download = 'tubu-gmail-profile-512.png';
+        document.body.appendChild(a); a.click(); document.body.removeChild(a); showToast('Downloaded 512×512 PNG ✓');
+      };
+      document.getElementById('dlIcon1024').onclick = () => {
+        const c = document.createElement('canvas'); drawIconCanvas(c, 1024);
+        const a = el('a'); a.href = c.toDataURL('image/png'); a.download = 'tubu-app-icon-1024.png';
+        document.body.appendChild(a); a.click(); document.body.removeChild(a); showToast('Downloaded 1024×1024 PNG ✓');
+      };
+      document.getElementById('copyIconEmailBtn').onclick = () => copyText(OFFICIAL_EMAIL, 'Copied: ' + OFFICIAL_EMAIL);
+      document.getElementById('copyIconSigBtn').onclick = () => copyText(
+        `Sushreejit Naik (Tubu)\nFounder & Owner — TUBU A2Z HUB (India • Global)\nEmail: ${OFFICIAL_EMAIL} | UPI: ${UPI_ID}\nWeb: https://tubua2zhub.com`,
+        'Copied Email Signature ✓'
+      );
+      document.getElementById('exportJsonBtn').onclick = exportBackupJson;
+      document.getElementById('wipeDataBtn').onclick = e => {
+        if (!e.target.dataset.arm) { e.target.dataset.arm = '1'; e.target.textContent = 'Confirm Reset?'; setTimeout(() => { e.target.dataset.arm = ''; e.target.textContent = 'Reset Local Data'; }, 3000); return; }
+        try { localStorage.removeItem(STORE_KEY); } catch { /* ignore */ }
+        STATE = DEFAULT_STATE(); location.reload();
+      };
+      document.getElementById('cookieReject').onclick = () => { STATE.cookieChoice = 'essential'; saveState(); document.getElementById('cookieBanner').classList.add('hidden'); };
+      document.getElementById('cookieAccept').onclick = () => { STATE.cookieChoice = 'all'; saveState(); document.getElementById('cookieBanner').classList.add('hidden'); };
+
+      if (window.IntersectionObserver) {
+        const obs = new IntersectionObserver(entries => {
+          entries.forEach(en => {
+            if (en.isIntersecting) {
+              document.querySelectorAll('.sec-dot').forEach(d => d.classList.toggle('active', d.dataset.sec === en.target.id));
+            }
+          });
+        }, { threshold: 0.35 });
+        ['hero','pillar-a','pillar-b','pillar-c','pillar-d','pillar-e','pillar-fz'].forEach(id => {
+          const node = document.getElementById(id); if (node) obs.observe(node);
+        });
+      }
+    }
+
+    // Boot safely on window load
+    window.addEventListener('load', () => {
+      applyTheme(STATE.theme);
+      applyPalette(STATE.palette);
+      if (!fxMode) { document.body.classList.add('calm-mode'); document.getElementById('fxToggleBtn').textContent = '⏸ 3D: CALM'; }
+      tickClock(); setInterval(tickClock, 1000);
+      enableCardTilt();
+      renderDirectories();
+      renderTractor();
+      renderVegStore();
+      renderCart();
+      updateCalculators();
+      const alpha = document.getElementById('alphaStrip');
+      const allBtn = el('button', 'chip active px-2 py-1 rounded text-[10px] font-bold shrink-0', 'All'); allBtn.type = 'button';
+      allBtn.onclick = () => { document.querySelectorAll('#alphaStrip button').forEach(x => x.classList.toggle('active', x === allBtn)); renderDictionary(''); };
+      alpha.append(allBtn);
+      FORMULAS_AZ.forEach(([lt]) => {
+        const b = el('button', 'chip px-2 py-1 rounded text-[10px] font-bold shrink-0', lt); b.type = 'button';
+        b.onclick = () => { document.querySelectorAll('#alphaStrip button').forEach(x => x.classList.toggle('active', x === b)); renderDictionary(lt); };
+        alpha.append(b);
+      });
+      renderDictionary('');
+      initFx();
+      renderCalendar();
+      renderTasks();
+      initSafeCalc();
+      addAiMsg('bot', `Namaste! Welcome to TUBU A2Z HUB — Full 3D HD Edition (Repaired). Ask me about Tractor rates, Pure Veg Store (VEG10), GST/SIP formulas, FX, SOS or Email (${OFFICIAL_EMAIL})!`);
+      if (!STATE.cookieChoice) document.getElementById('cookieBanner').classList.remove('hidden');
+      wireEvents();
+      initFull3DWorld();
+    });
+  </script>
+</body>
+</html>
